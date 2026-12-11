@@ -1,0 +1,612 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>와이튜브 진로진학연구소 | 적성에서 시작하는 거꾸로 진로설계</title>
+<meta name="description" content="성적표보다 아이를 먼저 봅니다. 타고난 적성과 기질에서 직업, 학과, 학교까지 거꾸로 설계하는 와이튜브 진로진학연구소입니다.">
+<meta name="claude:search" content="와이튜브 진로진학연구소 홈페이지 버전 3입니다. 시안 2의 노선도와 명조 제목 디자인에 새 버전의 3단계 프로그램, 모바일 하단 버튼을 합쳤고, 20문항 무료 간단 진단 앱, WAI 종합성향 리포트 안내 페이지, 고급 검사 화면과 카카오톡 상담으로 이어집니다.">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/noto-serif-kr@5.3.2/700.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/noto-serif-kr@5.3.2/600.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/wanted-sans@1.0.3/fonts/webfonts/variable/split/WantedSansVariable.css">
+<style>
+/* 버전 3 = 시안 2(노선도·명조) + 새 버전(3단계 프로그램·모바일 하단 버튼·연구소 이름)
+   COLOUR 솔잎 #233129 · 종이 #F5F6F2 · 먹 #16201B · 형광 노랑 #F2D35B · 이끼 #5C6B63
+   RULE   노란색은 '길(선)'과 주요 버튼에만 쓴다 */
+:root{color-scheme:light;--pine:#2F4A3F;--pine2:#3A574B;--paper:#FAFBF8;--ink:#1F2B26;--hl:#EDC24A;--gold:#8F6A10;--moss:#5F6E67;--line:#DDE3DB;--mist:#EEF2EC;--sage:#EAF0E8;
+--serif:"Noto Serif KR","Nanum Myeongjo",serif;--sans:"Wanted Sans Variable","Wanted Sans",Pretendard,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+--diag:"diag.html"}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.7 var(--sans);overflow-x:clip;word-break:keep-all;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.wrap{max-width:1200px;margin:0 auto;padding-inline:max(5vw,20px)}
+.sec{padding-block:clamp(64px,9vw,128px)}
+h1,h2,h3{margin:0;font-family:var(--serif);font-weight:700;letter-spacing:-.025em;line-height:1.25;text-wrap:balance}
+h2{font-size:clamp(30px,4.2vw,52px)}
+p{margin:0}
+.lead{color:var(--moss);margin-top:18px;max-width:34em}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 26px;font-weight:650;font-size:16px;text-decoration:none;white-space:nowrap;border-radius:8px;transition:background .15s,color .15s}
+.btn-hl{background:var(--hl);color:var(--ink)}.btn-hl:hover{background:#fff}
+.btn-ln{box-shadow:inset 0 0 0 1.5px currentColor}.btn-ln:hover{background:#ffffff1a}
+.btn-ink{background:var(--pine);color:#fff}.btn-ink:hover{background:var(--pine2)}
+a:focus-visible,button:focus-visible{outline:3px solid var(--hl);outline-offset:3px}
+.paper a:focus-visible{outline-color:var(--ink)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+
+/* 머리 */
+.draft{background:var(--hl);color:var(--ink);font-size:14px;text-align:center;padding:7px 16px}
+.top{position:sticky;top:0;z-index:20;background:#FAFBF8f2;backdrop-filter:blur(10px);color:var(--ink);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;gap:28px;min-height:64px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none}
+.bars{display:flex;align-items:flex-end;gap:2px;height:26px;padding:4px 5px;background:var(--pine);border-radius:5px}
+.bars i{display:block;background:#fff;height:100%}
+.logo-t{display:flex;flex-direction:column;line-height:1.15}
+.logo-t b{font-size:17px;font-weight:750}
+.logo-t span{font-size:12px;color:var(--moss)}
+.menu{display:flex;gap:24px;margin-left:auto;font-size:15px}
+.menu a{text-decoration:none;color:var(--moss)}.menu a:hover{color:var(--ink)}
+.top .btn{min-height:40px;padding:0 18px;font-size:15px}
+.mtog{display:none;background:none;border:1px solid var(--line);color:var(--ink);font:inherit;font-size:14px;padding:7px 12px;border-radius:8px;cursor:pointer}
+.drawer{display:none;background:var(--paper);border-top:1px solid var(--line);padding:8px max(5vw,20px) 18px}
+.drawer.open{display:block}
+.drawer a{display:block;padding:12px 0;text-decoration:none;color:var(--ink);border-bottom:1px solid var(--line)}
+@media(max-width:920px){.menu{display:none}.top .btn{margin-left:auto}.mtog{display:inline-block}}
+
+/* 첫 화면 */
+.hero{background:var(--sage);color:var(--ink);padding-block:clamp(56px,8vw,112px) clamp(56px,7vw,96px)}
+.hero-head{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(24px,5vw,80px);align-items:end}
+.hero h1{font-size:clamp(36px,5.2vw,68px);line-height:1.2;color:var(--pine)}
+.hero .btn-ln{color:var(--pine)}.hero .btn-ln:hover{background:#ffffff99}
+.hero-side p{color:var(--moss);font-size:18px;max-width:30em}
+.cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.route{list-style:none;margin:clamp(56px,8vw,104px) 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));position:relative;--ly:calc(clamp(44px,7.4vw,104px) + 22px)}
+.route::before{content:"";position:absolute;left:0;right:0;top:var(--ly);height:5px;background:#2F4A3F1a;border-radius:3px}
+.route::after{content:"";position:absolute;left:0;top:var(--ly);height:5px;width:calc(75% + 11px);background:var(--hl);border-radius:3px;transform-origin:left;animation:draw 1.6s cubic-bezier(.6,0,.2,1) .3s both}
+@keyframes draw{from{transform:scaleX(0)}}
+@keyframes drawv{from{transform:scaleY(0)}}
+.route li{position:relative;padding-right:16px}
+.route .w{display:block;font-family:var(--serif);font-weight:600;font-size:clamp(44px,7.4vw,104px);line-height:1;letter-spacing:-.04em;color:var(--pine)}
+.route .pin{display:block;width:28px;height:28px;margin:8px 0 18px -1px;border-radius:50%;background:var(--sage);box-shadow:inset 0 0 0 6px var(--hl);position:relative;z-index:1}
+.route li:last-child .pin{box-shadow:inset 0 0 0 6px #2F4A3F33}
+.route .d{display:block;color:var(--moss);font-size:15px;line-height:1.55;max-width:15em}
+.route .mark{display:inline-block;margin-top:12px;font-size:14px;font-weight:650;padding:3px 0;border-top:2px solid var(--hl);color:var(--gold)}
+.route li:last-child .mark{border-color:#2F4A3F33;color:var(--moss);font-weight:500}
+@media(max-width:860px){
+  .hero-head{grid-template-columns:minmax(0,1fr)}
+  .route{grid-template-columns:minmax(0,1fr);padding-left:44px}
+  .route::before,.route::after{left:13px;right:auto;top:14px;bottom:30px;width:6px;height:auto}
+  .route::after{transform-origin:top;animation-name:drawv}
+  .route li{padding-bottom:30px}
+  .route .pin{position:absolute;left:-44px;top:4px;margin:0}
+  .route .w{font-size:44px;margin-bottom:8px}
+  .route li:last-child::before{content:"";position:absolute;left:-31px;top:30px;bottom:14px;width:6px;background:#DCE3DA;z-index:1}
+}
+
+/* 방식 */
+.way-grid{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(32px,6vw,96px)}
+.smc{margin-top:32px;padding:4px 0 4px 20px;border-left:4px solid var(--hl);max-width:30em}
+.smc b{display:block;font-size:17px}
+.smc p{color:var(--moss);font-size:15.5px;margin-top:4px}
+.rows{margin:0;padding:0;list-style:none;border-top:1.5px solid var(--pine)}
+.rows li{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:20px;padding:26px 0;border-bottom:1px solid var(--line)}
+.rows h3{font-size:26px}
+.rows b{display:block;font-size:18px;font-weight:700;margin-bottom:4px}
+.rows p{color:var(--moss)}
+@media(max-width:860px){.way-grid{grid-template-columns:minmax(0,1fr)}.rows li{grid-template-columns:minmax(0,1fr);gap:6px}}
+
+/* 진단과 프로그램 */
+.test{background:var(--pine);color:#fff}
+.test .lead{color:#c9d3cd}
+.tiers{list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:clamp(40px,5vw,64px) 0 0;padding:0;border-top:1px solid #ffffff33}
+.tier{padding:30px clamp(16px,2.4vw,32px) 8px;display:flex;flex-direction:column}
+.tier:first-child{padding-left:0}
+.tier+.tier{border-left:1px solid #ffffff33}
+.tier .step{font-size:14px;color:#9fb0a7}
+.tier .step b{color:var(--hl);font-weight:650}
+.tier h3{font-size:clamp(24px,2.3vw,30px);margin:6px 0 12px}
+.tier p{color:#c9d3cd;font-size:15.5px}
+.tier ul{margin:16px 0 24px;padding:0;list-style:none}
+.tier li{padding:9px 0;border-top:1px solid #ffffff1f;font-size:15px}
+.tier .btn{margin-top:auto;align-self:flex-start}
+.tier .alt{margin-top:12px;font-size:14px;color:#c9d3cd}
+.tier .alt a{color:#fff;text-underline-offset:3px}
+.journey{list-style:none;margin:clamp(56px,6vw,88px) 0 0;padding:0;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));position:relative;counter-reset:j}
+.journey::before{content:"";position:absolute;left:0;right:calc(100%/7 - 12px);top:7px;height:3px;background:var(--hl)}
+.journey li{counter-increment:j;position:relative;padding:30px 10px 0 0;font-size:15px;line-height:1.45;color:#e3e9e5}
+.journey li::before{content:"";position:absolute;left:0;top:0;width:17px;height:17px;border-radius:50%;background:var(--pine);box-shadow:inset 0 0 0 4px var(--hl)}
+.journey li::after{content:counter(j);position:absolute;left:0;top:-26px;font-size:13px;color:#9fb0a7}
+.journey li:last-child::before{background:var(--hl)}
+.safe{font-size:14px;color:#9fb0a7;margin-top:36px;max-width:46em}
+@media(max-width:900px){
+  .tiers{grid-template-columns:minmax(0,1fr)}.tier,.tier:first-child{padding:28px 0 20px}.tier+.tier{border-left:0;border-top:1px solid #ffffff33}
+  .journey{grid-template-columns:minmax(0,1fr);padding-left:34px}
+  .journey::before{left:7px;right:auto;top:8px;bottom:14px;width:3px;height:auto}
+  .journey li{padding:0 0 16px}.journey li::before{left:-34px;top:3px}.journey li::after{display:none}
+}
+
+/* 사례 */
+.cases-head{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap}
+.cases-head p{color:var(--moss);max-width:24em}
+.trips{list-style:none;margin:clamp(40px,5vw,64px) 0 0;padding:0;border-top:1.5px solid var(--pine)}
+.trip{display:grid;grid-template-columns:minmax(0,13em) minmax(60px,1fr) minmax(0,13em) minmax(0,1.7fr);gap:20px 28px;align-items:center;padding:30px 0;border-bottom:1px solid var(--line)}
+.trip .from{font-size:15px;color:var(--moss);line-height:1.5}
+.trip .from b{display:block;color:var(--ink);font-size:17px}
+.trip .rail{height:4px;background:var(--hl);position:relative}
+.trip .rail::before,.trip .rail::after{content:"";position:absolute;top:50%;width:14px;height:14px;border-radius:50%;transform:translateY(-50%)}
+.trip .rail::before{left:-2px;background:var(--paper);box-shadow:inset 0 0 0 4px var(--hl)}
+.trip .rail::after{right:-2px;background:var(--hl)}
+.trip h3{font-size:clamp(24px,2.4vw,32px)}
+.trip p{color:var(--moss);font-size:16px}
+.disc{font-size:14px;color:var(--moss);margin-top:20px}
+@media(max-width:960px){.trip{grid-template-columns:minmax(0,1fr) 60px minmax(0,1fr)}.trip p{grid-column:1/-1}}
+@media(max-width:560px){.trip{grid-template-columns:minmax(0,1fr)}.trip .rail{width:60px}}
+
+/* 자료 */
+.info{background:var(--mist)}
+.shelf{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(24px,4vw,56px);margin-top:clamp(40px,5vw,64px);align-items:start}
+.book .cover{aspect-ratio:3/4;max-width:260px;background:var(--pine);border-radius:4px 10px 10px 4px;overflow:hidden;color:#fff;padding:28px 24px 24px 36px;display:flex;flex-direction:column;justify-content:space-between;position:relative;box-shadow:12px 14px 0 -2px #23312926}
+.book .cover::before{content:"";position:absolute;left:0;top:0;bottom:0;width:12px;background:var(--hl)}
+.book .cover small{font-size:13px;color:#9fb0a7}
+.book .cover strong{font-family:var(--serif);font-weight:700;font-size:26px;line-height:1.25;letter-spacing:-.03em}
+.book .cover em{font-style:normal;font-size:13px;color:#c9d3cd}
+.book p,.blog p{margin-top:22px;color:var(--moss);font-size:16px;max-width:22em}
+.book a,.blog a{display:inline-block;margin-top:10px;font-weight:650;text-underline-offset:4px}
+.blog{border-top:1.5px solid var(--pine);padding-top:22px}
+.blog small{font-size:14px;color:var(--moss)}
+.blog h3{font-size:26px;margin:4px 0 0}
+.blog p{margin-top:12px}
+@media(max-width:900px){.shelf{grid-template-columns:minmax(0,1fr)}}
+
+/* 상담 */
+.cg{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(32px,6vw,96px);margin-top:clamp(40px,5vw,64px)}
+.how{list-style:none;margin:0;padding:0 0 0 40px;position:relative;counter-reset:h}
+.how::before{content:"";position:absolute;left:11px;top:14px;bottom:40px;width:3px;background:var(--hl)}
+.how li{counter-increment:h;position:relative;padding-bottom:30px}
+.how li::before{content:counter(h);position:absolute;left:-40px;top:2px;width:25px;height:25px;border-radius:50%;background:var(--pine);color:#fff;font-size:13px;font-weight:700;display:grid;place-items:center}
+.how b{display:block;font-size:19px}
+.how span{color:var(--moss)}
+.where{border-top:1.5px solid var(--pine);padding-top:22px}
+.where h3{font-size:24px;margin-bottom:14px}
+.where dl{margin:0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px 20px}
+.where dt{font-weight:700;white-space:nowrap}.where dd{margin:0;color:var(--moss)}
+.where .btn{margin-top:26px}
+@media(max-width:860px){.cg{grid-template-columns:minmax(0,1fr)}}
+
+/* 연구소장 */
+.about{background:var(--pine);color:#fff}
+.ag{display:grid;grid-template-columns:minmax(0,.75fr) minmax(0,1.25fr);gap:clamp(32px,6vw,96px);align-items:start}
+.photo{position:relative;margin:0;aspect-ratio:413/531;background:#e9ebe8;border-radius:10px}
+.photo img{border-radius:10px}
+.photo img{display:block;width:100%;height:100%;object-fit:cover}
+.photo::after{content:"";position:absolute;left:-14px;bottom:-14px;width:45%;height:6px;background:var(--hl)}
+.about .role{color:#9fb0a7;font-size:15px}
+.about h2{margin:6px 0 4px}
+.about .cred{color:#c9d3cd}
+.quote{font-family:var(--serif);font-weight:600;font-size:clamp(22px,2.4vw,30px);line-height:1.55;letter-spacing:-.02em;margin:28px 0 0;padding-left:24px;border-left:4px solid var(--hl)}
+.creds{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 32px;margin-top:40px}
+.creds h3{font-family:var(--sans);font-size:14px;font-weight:600;color:#9fb0a7;letter-spacing:0;padding-bottom:8px;border-bottom:1px solid #ffffff33}
+.creds ul{list-style:none;margin:0;padding:0}
+.creds li{padding:9px 0;border-bottom:1px solid #ffffff1a;font-size:15px;color:#e3e9e5;line-height:1.45}
+.creds li small{display:block;color:#9fb0a7;font-size:13px}
+.creds .wide{grid-column:1/-1}
+.talks{columns:2;column-gap:32px}
+.talks li{break-inside:avoid}
+.talks b{color:#fff;font-weight:650;margin-right:8px}
+@media(max-width:860px){.ag{grid-template-columns:minmax(0,1fr)}.photo{max-width:320px}.creds{grid-template-columns:minmax(0,1fr)}.talks{columns:1}}
+
+/* 끝 */
+.final .wrap{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:32px;align-items:end}
+.final h2{font-size:clamp(32px,4.4vw,56px)}
+.final p{color:var(--moss)}
+.final .btn-ln{color:var(--ink)}.final .btn-ln:hover{background:var(--mist)}
+footer{background:#24382F;color:#a7b3ac;font-size:14px;padding-block:48px}
+footer .wrap{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:24px}
+footer b{color:#fff}
+footer p{margin:3px 0}
+.links{display:flex;gap:20px;flex-wrap:wrap;margin-top:6px}
+@media(max-width:860px){.final .wrap,footer .wrap{grid-template-columns:minmax(0,1fr)}}
+.msticky{display:none}
+@media(max-width:768px){
+  footer{padding-bottom:110px}
+  .msticky{display:grid;grid-template-columns:1fr 1fr;gap:8px;position:fixed;left:0;right:0;bottom:0;z-index:30;background:var(--paper);border-top:1px solid var(--line);padding:10px 14px calc(10px + env(safe-area-inset-bottom))}
+  .msticky .btn{min-height:48px;padding:0 10px;font-size:15px}
+}
+
+/* 탑다운 설명 */
+.td{background:var(--paper);border-top:1px solid var(--line)}
+.td-head{max-width:40em}
+.compare{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);margin-top:clamp(36px,5vw,56px)}
+.lane{padding:26px 28px;border-radius:12px}
+.lane.usual{background:var(--mist)}
+.lane.ours{background:var(--sage);box-shadow:inset 0 0 0 1.5px var(--hl)}
+.lane h3{font-size:22px}
+.lane .sub{color:var(--moss);font-size:15px;margin-top:4px}
+.flow{list-style:none;margin:22px 0 0;padding:0;display:flex;align-items:center;flex-wrap:wrap;gap:8px 6px}
+.flow li{font-family:var(--serif);font-weight:700;font-size:19px;color:var(--pine);white-space:nowrap}
+.flow li+li::before{content:"";display:inline-block;width:22px;height:2px;background:currentColor;opacity:.35;vertical-align:middle;margin:0 8px 0 2px}
+.usual .flow li{color:var(--moss)}
+.ours .flow li+li::before{background:var(--hl);opacity:1;height:3px}
+.lane .res{margin-top:18px;font-size:15.5px;color:var(--ink)}
+.lane .res b{color:var(--pine)}
+.usual .res b{color:var(--moss)}
+.ex{margin-top:clamp(48px,6vw,80px)}
+.ex h3.t{font-size:clamp(24px,2.6vw,32px)}
+.ex .tsub{color:var(--moss);margin-top:6px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-top:22px}
+.tab{font:inherit;font-size:15px;font-weight:600;padding:10px 16px;border-radius:99px;border:1.5px solid var(--line);background:#fff;color:var(--moss);cursor:pointer}
+.tab[aria-selected=true]{background:var(--pine);border-color:var(--pine);color:#fff}
+.plan-steps{list-style:none;margin:28px 0 0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0;position:relative}
+.plan-steps::before{content:"";position:absolute;left:0;right:10%;top:9px;height:3px;background:var(--hl);border-radius:2px}
+.plan-steps li{position:relative;padding:34px 18px 0 0}
+.plan-steps li::before{content:"";position:absolute;left:0;top:0;width:21px;height:21px;border-radius:50%;background:var(--paper);box-shadow:inset 0 0 0 5px var(--hl)}
+.plan-steps li:last-child::before{background:var(--hl)}
+.plan-steps .k{font-size:13.5px;color:var(--gold);font-weight:650}
+.plan-steps b{display:block;font-family:var(--serif);font-weight:700;font-size:21px;color:var(--pine);margin:2px 0 6px;line-height:1.3}
+.plan-steps p{font-size:15px;color:var(--moss)}
+.td-note{margin-top:28px;font-size:14px;color:var(--moss)}
+@media(max-width:900px){
+  .compare{grid-template-columns:minmax(0,1fr)}
+  .plan-steps{grid-template-columns:minmax(0,1fr);padding-left:34px}
+  .plan-steps::before{left:9px;right:auto;top:10px;bottom:30px;width:3px;height:auto}
+  .plan-steps li{padding:0 0 22px}.plan-steps li::before{left:-34px;top:3px}
+}
+
+/* 누구를 위한 상담 */
+.who{background:var(--mist)}
+.who-list{list-style:none;margin:clamp(36px,5vw,56px) 0 0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px}
+.who-list li{background:#fff;border-radius:12px;padding:22px 20px;display:flex;flex-direction:column}
+.who-list h3{font-size:20px;color:var(--pine)}
+.who-list .q{font-size:14.5px;color:var(--gold);margin-top:6px;font-weight:600}
+.who-list p{font-size:15px;color:var(--moss);margin-top:10px}
+.who-list a{margin-top:auto;padding-top:14px;font-size:15px;font-weight:650;color:var(--pine);text-underline-offset:4px}
+@media(max-width:1080px){.who-list{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.who-list{grid-template-columns:minmax(0,1fr)}}
+
+/* 책장 (스트라이프 프레스식) + 칼럼 (브런치식) */
+.shelf2{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(32px,5vw,72px);margin-top:clamp(40px,5vw,64px);align-items:start}
+.rack{display:flex;align-items:flex-end;gap:10px;min-height:360px;padding:0 0 14px;border-bottom:6px solid #2F4A3F26}
+.spine{font:inherit;cursor:pointer;border:0;width:64px;height:320px;border-radius:4px 6px 6px 4px;background:var(--pine);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:16px 0;position:relative;transition:width .35s ease}
+.spine::before{content:"";position:absolute;left:0;top:0;bottom:0;width:8px;background:var(--hl);border-radius:4px 0 0 4px}
+.spine .st{writing-mode:vertical-rl;font-family:var(--serif);font-weight:700;font-size:17px;letter-spacing:.02em}
+.spine .sn{font-size:12px;color:#c9d6cf}
+.spine.b2{background:#4B6B5D;height:290px}
+.spine.soon{background:transparent;box-shadow:inset 0 0 0 1.5px var(--line);color:var(--moss);cursor:default;height:250px}
+.spine.soon::before{display:none}
+.spine[aria-expanded=true]{width:230px;align-items:flex-start;padding:24px 20px 20px 30px}
+.spine .full{display:none;font-family:var(--serif);font-weight:700;font-size:24px;line-height:1.3;text-align:left}
+.spine[aria-expanded=true] .st{display:none}
+.spine[aria-expanded=true] .full{display:block}
+.spine.soon .st{font-size:14px}
+.spine .more{display:none;text-align:left;font-size:13.5px;line-height:1.55;color:#dfe8e2}
+.spine[aria-expanded=true] .more{display:block}
+.rack-meta{display:flex;justify-content:space-between;align-items:center;margin-top:14px;font-size:14px;color:var(--moss)}
+.rack-meta a{font-weight:650;color:var(--pine);text-underline-offset:4px}
+.cols{border-top:1.5px solid var(--pine)}
+.cols .lab{font-size:14px;color:var(--moss);padding-top:16px}
+.col{padding:20px 0;border-bottom:1px solid var(--line)}
+.col h3{font-size:22px;color:var(--pine)}
+.col p{margin-top:8px;color:var(--moss);font-size:15.5px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.col .by{display:block;margin-top:8px;font-size:13.5px;color:var(--moss)}
+.cols>a{display:inline-block;margin-top:16px;font-weight:650;color:var(--pine);text-underline-offset:4px}
+@media(max-width:900px){.shelf2{grid-template-columns:minmax(0,1fr)}.rack{overflow-x:auto}}
+
+/* 6유형 */
+.types{background:var(--paper);border-top:1px solid var(--line)}
+.types-head{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap}
+.types-head .lead{margin-top:14px}
+.tgrid{list-style:none;margin:clamp(36px,5vw,56px) 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,3vw,36px)}
+.tgrid li{display:flex;flex-direction:column}
+.tgrid img{display:block;width:100%;height:auto;aspect-ratio:1/1;object-fit:cover;border-radius:12px;background:#F6F2E7}
+.tgrid .nm{display:flex;align-items:baseline;gap:10px;margin-top:16px}
+.tgrid h3{font-size:24px;color:var(--pine)}
+.tgrid .fd{font-size:14px;color:var(--gold);font-weight:650}
+.tgrid p{color:var(--moss);font-size:15.5px;margin-top:6px}
+.types .cta{margin-top:40px}
+@media(max-width:900px){.tgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.tgrid{grid-template-columns:minmax(0,1fr)}}
+
+/* 첫 화면 별자리 */
+.sky{position:relative;margin:clamp(40px,6vw,72px) 0 0;border-radius:14px;overflow:hidden;background:#1d3a2e}
+.sky img{display:block;width:100%;height:auto}
+.stars{list-style:none;margin:0;padding:0}
+.stars li{position:absolute;left:var(--x);top:var(--y);transform:translate(-50%,calc(14px + 1.6vw));font-family:var(--serif);font-weight:700;font-size:clamp(12px,1.5vw,20px);color:#fff;background:#12251ccc;padding:2px 10px;border-radius:99px;white-space:nowrap;animation:starIn .6s ease var(--d) both}
+@keyframes starIn{from{opacity:0;transform:translate(-50%,calc(22px + 1.6vw))}to{opacity:1}}
+.steps4{list-style:none;margin:28px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px}
+.steps4 li{border-top:3px solid var(--hl);padding-top:14px}
+.steps4 li:last-child{border-top-color:#2F4A3F33}
+.steps4 b{font-family:var(--serif);font-weight:700;font-size:22px;color:var(--pine)}
+.steps4 p{color:var(--moss);font-size:15px;margin-top:4px}
+.steps4 .mark{display:inline-block;margin-top:10px;font-size:13.5px;font-weight:650;color:var(--gold)}
+.steps4 .mark.last{color:var(--moss);font-weight:500}
+@media(max-width:860px){.steps4{grid-template-columns:repeat(2,minmax(0,1fr))}.stars li{padding:1px 7px}}
+/* 대상별 그림 */
+.who-list .pic{display:block;width:calc(100% + 40px);margin:-22px -20px 16px;aspect-ratio:1/1;object-fit:cover;border-radius:12px 12px 0 0;background:#F6F2E7;height:auto}
+.who-list li{overflow:hidden}
+.final-pic{display:block;width:100%;max-width:420px;height:auto;border-radius:12px;margin-bottom:24px}
+
+.way-pic{display:block;width:100%;height:auto;margin-top:36px;border-radius:12px}
+.td{background:var(--paper) url(img/contour-bg.jpg) right top/min(1100px,80%) auto no-repeat}
+
+.shelfart{position:relative;margin:clamp(36px,5vw,56px) 0 0}
+.shelfart img{display:block;width:100%;height:auto;mix-blend-mode:multiply}
+.slot{position:absolute;left:42.4%;width:15.4%;bottom:18.6%;height:62%;display:flex;align-items:flex-end;gap:2.5%;z-index:1}
+.bk{font:inherit;flex:1;height:var(--h);border:0;padding:0;cursor:pointer;background:var(--pine);color:#fff;border-radius:3px 4px 4px 3px;position:relative;box-shadow:inset 0 0 0 2px #1f3a2e;transition:transform .2s;display:flex;align-items:center;justify-content:center}
+.bk::before{content:"";position:absolute;left:0;top:0;bottom:0;width:18%;background:var(--hl);border-radius:3px 0 0 3px}
+.bk.b2{background:#4B6B5D}
+.bk.b3{background:#3A574B}
+.bk span{writing-mode:vertical-rl;font-family:var(--serif);font-weight:700;font-size:clamp(11px,1.7vw,23px);letter-spacing:.06em;position:relative}
+.bk[aria-selected=true]{transform:translateY(-10px);box-shadow:inset 0 0 0 2px #1f3a2e,0 0 0 3px var(--hl)}
+.bk.soon{background:transparent;box-shadow:inset 0 0 0 1.5px #2F4A3F55;color:var(--moss);cursor:default}
+.bk.soon::before{display:none}
+.bookinfo{display:grid;grid-template-columns:150px minmax(0,1fr);gap:24px;align-items:start}
+.bcover{width:150px;height:200px;object-fit:cover;border-radius:4px 8px 8px 4px;box-shadow:8px 10px 0 -2px #2F4A3F22;border-left:8px solid var(--hl)}
+@media(max-width:520px){.bookinfo{grid-template-columns:100px minmax(0,1fr)}.bcover{width:100px;height:133px}}
+.bookinfo .cnt{font-size:14px;color:var(--gold);font-weight:650}
+.bookinfo h3{font-size:28px;color:var(--pine);margin-top:4px}
+.bookinfo .meta{color:var(--moss);font-size:14.5px;margin-top:4px}
+.bookinfo #bkd{color:var(--ink);margin-top:14px;max-width:28em}
+.bookinfo a{display:inline-block;margin-top:16px;font-weight:650;color:var(--pine);text-underline-offset:4px}
+.bookinfo .hint{font-size:13.5px;color:var(--moss);margin-top:14px}
+</style>
+</head>
+<body>
+
+<div class="draft">버전 3 — 시안 2와 새 버전의 장점을 합쳤습니다</div>
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="#top" aria-label="와이튜브 진로진학연구소 처음으로"><span class="bars" aria-hidden="true"><i style="width:3px"></i><i style="width:1px"></i><i style="width:4px"></i><i style="width:1px"></i><i style="width:2px"></i><i style="width:1px"></i><i style="width:3px"></i></span><span class="logo-t"><b>와이튜브</b><span>진로진학연구소</span></span></a>
+    <nav class="menu" aria-label="주요 메뉴"><a href="#topdown">거꾸로 설계</a><a href="#types">6가지 유형</a><a href="#who">대상별 상담</a><a href="#test">무료 진단</a><a href="#cases">진로·진학 사례</a><a href="#info">자료실</a><a href="#consult">상담 안내</a><a href="#about">연구소장</a></nav>
+    <a class="btn btn-hl" href="https://pf.kakao.com/_ixfBXn/chat" target="_blank" rel="noopener">카톡 상담</a>
+    <button type="button" class="mtog" id="mtog" aria-expanded="false" aria-controls="drawer">메뉴</button>
+  </div>
+  <nav class="drawer" id="drawer" aria-label="모바일 메뉴"><a href="#topdown">거꾸로 설계</a><a href="#types">6가지 유형</a><a href="#who">대상별 상담</a><a href="#test">무료 진단</a><a href="#cases">진로·진학 사례</a><a href="#info">자료실</a><a href="#consult">상담 안내</a><a href="#about">연구소장</a></nav>
+</header>
+
+<main>
+<section class="hero" id="top"><div class="wrap">
+  <div class="hero-head">
+    <h1>중위권 성적도<br>거꾸로 설계하면<br>길이 보입니다.</h1>
+    <div class="hero-side">
+      <p>성적표 숫자보다 아이가 타고난 기질과 적성을 먼저 읽습니다. 적성에서 오래 쓰일 직업을 찾고, 그 직업으로 가는 학과와 학교를 거꾸로 짚어 드립니다. 1994년 강남에서 시작해 30년 넘게 이어 온 방식입니다.</p>
+      <div class="cta"><a class="btn btn-hl" href="diag.html" target="_blank" rel="noopener">무료 진단 시작하기</a><a class="btn btn-ln" href="https://pf.kakao.com/_ixfBXn/chat" target="_blank" rel="noopener">카톡으로 먼저 묻기</a></div>
+    </div>
+  </div>
+  <figure class="sky">
+    <img src="img/hero-stars.jpg" alt="밤하늘의 별 네 개를 이은 별자리를 가리키는 학생" width="1800" height="981">
+    <ol class="stars" aria-hidden="true">
+      <li style="--x:54.5%;--y:43.1%;--d:.4s">적성</li>
+      <li style="--x:62.8%;--y:29.4%;--d:.8s">직업</li>
+      <li style="--x:73.4%;--y:31.7%;--d:1.2s">학과</li>
+      <li style="--x:83.4%;--y:14.2%;--d:1.6s">학교</li>
+    </ol>
+  </figure>
+  <ol class="steps4" aria-label="와이튜브가 설계하는 순서">
+    <li><b>적성</b><p>검사와 타고난 기질 분석으로 아이의 강점과 몰입하는 환경을 찾습니다</p><span class="mark">와이튜브는 여기서 출발합니다</span></li>
+    <li><b>직업</b><p>그 강점이 가장 오래 쓰이는 직업군을 고릅니다</p></li>
+    <li><b>학과</b><p>그 직업으로 가는 학과를 4년제와 전문대까지 넓게 봅니다</p></li>
+    <li><b>학교</b><p>지금 내신과 모의고사로 갈 수 있는 학교와 전형을 짭니다</p><span class="mark last">보통의 상담은 여기서 시작합니다</span></li>
+  </ol>
+</div></section>
+
+<section class="sec paper" id="way"><div class="wrap way-grid">
+  <div>
+    <h2>점수에 맞춘 대학이 아니라, 아이에게 맞는 길</h2>
+    <p class="lead">성적에 맞춰 학과를 끼워 넣으면 입학한 뒤에 방황이 시작됩니다. 졸업 뒤 무엇을 하며 살지까지 이어지는 선택을 함께 설계합니다.</p>
+    <div class="smc"><b>와이튜브(SMC) 융합진단</b><p>타고난 기질 분석과 현대 심리학, 진로적성검사를 함께 놓고 아이의 학습 방식과 직업 적합도를 봅니다.</p></div>
+    <img class="way-pic" src="img/compass.jpg" alt="큰 나침반 위에서 노란 화살표 방향을 바라보는 학생" width="1400" height="788" loading="lazy">
+  </div>
+  <ol class="rows">
+    <li><h3>진단</h3><div><b>아이를 먼저 읽습니다</b><p>와이튜브 검사와 타고난 기질 분석으로 아이가 에너지를 얻는 방식, 잘하는 것, 힘들어하는 환경을 찾습니다.</p></div></li>
+    <li><h3>설계</h3><div><b>직업에서 학과로 거꾸로 좁힙니다</b><p>적성이 쓰이는 직업군을 먼저 정하고, 그 직업으로 가는 보건·공학·인문·예체능 학과를 넓게 맞춰 봅니다.</p></div></li>
+    <li><h3>실행</h3><div><b>지금 성적으로 갈 수 있는 길</b><p>내신과 모의고사로 갈 수 있는 학교, 학교생활에서 채울 것, 수시와 정시 조합까지 구체적으로 짭니다.</p></div></li>
+  </ol>
+</div></section>
+
+<section class="sec td" id="topdown"><div class="wrap">
+  <div class="td-head">
+    <h2>거꾸로 설계, 위에서 아래로 내려옵니다</h2>
+    <p class="lead">보통의 진학 상담은 성적에서 출발해 위로 올라갑니다. 와이튜브는 반대로, 아이가 서른 살에 하고 있을 일에서 출발해 오늘 할 일까지 내려옵니다. 목표가 먼저 있으니 과목 선택도, 활동도, 지원 전략도 한 방향을 봅니다.</p>
+  </div>
+  <div class="compare">
+    <div class="lane usual"><h3>보통의 상담 (아래에서 위로)</h3><p class="sub">점수가 정해 주는 길</p>
+      <ol class="flow"><li>성적</li><li>갈 수 있는 학교</li><li>남는 학과</li><li>직업은 나중에</li></ol>
+      <p class="res">결과: 합격은 했지만 <b>왜 이 학과인지 모르는</b> 1학년이 됩니다.</p></div>
+    <div class="lane ours"><h3>와이튜브 (위에서 아래로)</h3><p class="sub">아이가 정하는 길</p>
+      <ol class="flow"><li>적성</li><li>직업</li><li>학과</li><li>학교</li><li>오늘 할 일</li></ol>
+      <p class="res">결과: 성적이 중위권이어도 <b>갈 이유가 분명한 길</b>이 생깁니다.</p></div>
+  </div>
+  <div class="ex">
+    <h3 class="t">한 아이의 설계도는 이렇게 생깁니다</h3>
+    <p class="tsub">실제 상담을 바탕으로 만든 예시입니다. 아이 성향을 눌러 보세요.</p>
+    <div class="tabs" role="tablist" aria-label="설계 예시">
+      <button class="tab" role="tab" aria-selected="true" data-k="care">사람을 돕고 싶은 아이</button>
+      <button class="tab" role="tab" aria-selected="false" data-k="lead">몸으로 부딪히며 이끄는 아이</button>
+      <button class="tab" role="tab" aria-selected="false" data-k="make">만들고 고치는 아이</button>
+    </div>
+    <ol class="plan-steps" id="plan" aria-live="polite"></ol>
+    <p class="td-note">학교 단계는 지금 내신과 모의고사를 보고 상담에서 정합니다. 위 예시는 이해를 돕기 위한 것이며, 아이마다 설계도는 다릅니다.</p>
+  </div>
+</div></section>
+
+<section class="sec types" id="types"><div class="wrap">
+  <div class="types-head"><div><h2>우리 아이는 어떤 유형일까요?</h2><p class="lead">무료 진단 20문항에 답하면 여섯 유형 가운데 우리 아이와 가장 가까운 유형과, 그 유형에서 출발하는 직업과 학과를 보여 드립니다.</p></div></div>
+  <ul class="tgrid"><li><img src="img/types/R.jpg" alt="실재형 학생 그림" width="960" height="960" loading="lazy"><div class="nm"><h3>실재형</h3><span class="fd">공학·기술</span></div><p>만들고 고치며 결과를 눈으로 확인할 때 힘이 나는 아이</p></li><li><img src="img/types/I.jpg" alt="탐구형 학생 그림" width="960" height="960" loading="lazy"><div class="nm"><h3>탐구형</h3><span class="fd">자연·의약·연구</span></div><p>원리를 파고들어 답을 스스로 찾을 때 오래 집중하는 아이</p></li><li><img src="img/types/A.jpg" alt="예술형 학생 그림" width="960" height="960" loading="lazy"><div class="nm"><h3>예술형</h3><span class="fd">예술·디자인·미디어</span></div><p>자기만의 방식으로 표현할 수 있을 때 가장 빛나는 아이</p></li><li><img src="img/types/S.jpg" alt="사회형 학생 그림" width="960" height="960" loading="lazy"><div class="nm"><h3>사회형</h3><span class="fd">교육·보건·복지</span></div><p>누군가를 돕고 고맙다는 말을 들을 때 힘이 나는 아이</p></li><li><img src="img/types/E.jpg" alt="진취형 학생 그림" width="960" height="960" loading="lazy"><div class="nm"><h3>진취형</h3><span class="fd">경영·법·리더십</span></div><p>앞에서 이끌고 목표를 이뤄 낼 때 의욕이 커지는 아이</p></li><li><img src="img/types/C.jpg" alt="관습형 학생 그림" width="960" height="960" loading="lazy"><div class="nm"><h3>관습형</h3><span class="fd">행정·회계·사무</span></div><p>정해진 기준대로 꼼꼼히 맞춰 갈 때 실수 없이 해내는 아이</p></li></ul>
+  <div class="cta"><a class="btn btn-ink" href="diag.html" target="_blank" rel="noopener">우리 아이 유형 알아보기</a></div>
+</div></section>
+
+<section class="sec who" id="who"><div class="wrap">
+  <h2>우리 아이는 지금 어디쯤인가요?</h2>
+  <p class="lead">학년마다 거꾸로 설계에서 힘을 줄 곳이 다릅니다.</p>
+  <ul class="who-list">
+    <li><img class="pic" src="img/aud/mid.jpg" alt="갈림길 이정표 앞에서 고민하는 중학생" width="900" height="900" loading="lazy"><h3>중학생</h3><p class="q">고등학교부터 고민이라면</p><p>적성을 먼저 찾고, 그에 맞는 고교 유형과 선택과목 방향을 정합니다.</p><a href="diag.html" target="_blank" rel="noopener">무료 진단 해 보기</a></li>
+    <li><img class="pic" src="img/aud/hs12.jpg" alt="과목 카드를 골라 한 줄로 놓는 고등학생" width="900" height="900" loading="lazy"><h3>고1~고2</h3><p class="q">진로가 아직 없다면</p><p>직업과 학과를 먼저 정하고, 남은 학기의 과목 선택과 활동을 한 방향으로 맞춥니다.</p><a href="diag.html" target="_blank" rel="noopener">무료 진단 해 보기</a></li>
+    <li><img class="pic" src="img/aud/hs3.jpg" alt="노트북에서 원서 여섯 장 가운데 하나를 고르는 학생" width="900" height="900" loading="lazy"><h3>고3·N수</h3><p class="q">원서 조합이 급하다면</p><p>정해진 성적 안에서 적성에 맞는 학과를 골라 수시와 정시 지원 조합을 짭니다.</p><a href="https://pf.kakao.com/_ixfBXn/chat" target="_blank" rel="noopener">카톡으로 바로 묻기</a></li>
+    <li><img class="pic" src="img/aud/univ.jpg" alt="캠퍼스에서 지도를 보며 새 길을 찾는 대학생" width="900" height="900" loading="lazy"><h3>대학생</h3><p class="q">전공이 맞지 않는다면</p><p>적성을 다시 진단해 전과, 편입, 재입학 가운데 맞는 길을 찾습니다.</p><a href="https://pf.kakao.com/_ixfBXn/chat" target="_blank" rel="noopener">카톡으로 바로 묻기</a></li>
+    <li><img class="pic" src="img/aud/parent.jpg" alt="리포트를 함께 보며 상담하는 손" width="900" height="900" loading="lazy"><h3>학부모</h3><p class="q">아이와 대화가 어렵다면</p><p>아이의 기질에 맞는 말과 동기를 찾습니다. 학부모 아카데미 강연도 합니다.</p><a href="https://pf.kakao.com/_ixfBXn/chat" target="_blank" rel="noopener">상담 문의하기</a></li>
+  </ul>
+</div></section>
+
+<section class="sec test" id="test"><div class="wrap">
+  <h2>가벼운 확인으로 시작해, 필요할 때 깊게</h2>
+  <p class="lead">처음에는 아무것도 묻지 않습니다. 무료 진단으로 방향을 확인하고, 더 필요하실 때만 리포트와 1:1 상담으로 넘어가시면 됩니다.</p>
+  <ol class="tiers">
+    <li class="tier"><span class="step"><b>1단계 무료</b></span><h3>간단 진단, 20문항 약 4분</h3>
+      <p>흥미 12문항과 학습 성향 8문항에 답하면 어울리는 계열 3가지와 직업, 학과를 바로 보여 드립니다.</p>
+      <ul><li>회원가입 없이 바로 시작</li><li>결과 화면에서 카톡으로 바로 전송</li><li>대표가 직접 무료 3줄 진단 답변</li></ul>
+      <a class="btn btn-hl" href="diag.html" target="_blank" rel="noopener">무료 진단 시작하기</a>
+      <p class="alt">검사 없이 묻고 싶다면 <a href="https://pf.kakao.com/_ixfBXn/chat" target="_blank" rel="noopener">카톡 3줄 진단</a></p></li>
+    <li class="tier"><span class="step"><b>2단계</b> 심층 분석</span><h3>WAI 종합성향 리포트</h3>
+      <p>와이튜브 검사 전체와 타고난 기질 분석을 합쳐 19쪽 리포트로 정리합니다. 검사를 먼저 풀고, 미리보기를 본 뒤 신청하시면 됩니다.</p>
+      <ul><li>기질, 성향, 학습 방식 분석</li><li>강점에 맞는 직업군과 학과 매칭</li><li>부모와 아이가 대화하는 법</li></ul>
+      <a class="btn btn-ln" href="report.html">리포트 자세히 보기</a></li>
+    <li class="tier"><span class="step"><b>3단계</b> 1:1 컨설팅</span><h3>1:1 진로·진학 설계</h3>
+      <p>서지원 연구소장이 리포트를 바탕으로 학생, 학부모와 직접 상담하고 실행 로드맵을 함께 만듭니다.</p>
+      <ul><li>직업, 학과, 대학과 전형까지 거꾸로 설계</li><li>대면(분당, 부여) 또는 화상 상담</li><li>학기마다 방향 점검</li></ul>
+      <a class="btn btn-ln" href="https://pf.kakao.com/_ixfBXn/chat" target="_blank" rel="noopener">상담 예약 문의</a></li>
+  </ol>
+  <ol class="journey" aria-label="진단에서 상담까지의 순서"><li>소개 읽기</li><li>이름과 학년 입력</li><li>문항 풀기</li><li>타고난 기질 (생년월일시, 선택)</li><li>결과 요약</li><li>고급 리포트</li><li>1:1 상담</li></ol>
+  <p class="safe">생활기록부는 받지도 보관하지도 않습니다. 학생부 상담이 필요하면 대면 상담에서 학부모가 직접 가져오신 자료를 함께 봅니다.</p>
+</div></section>
+
+<section class="sec paper" id="cases"><div class="wrap">
+  <div class="cases-head"><h2>먼저 길을 찾은 학생들</h2><p>학생을 알아볼 수 있는 정보와 대학 이름은 싣지 않습니다.</p></div>
+  <ol class="trips">
+    <li class="trip"><span class="from"><b>외고, 내신 3점대</b>막연히 직업을 찾지 못하고 고민하던 학생</span><span class="rail" aria-hidden="true"></span><h3>한의예과</h3><p>검사로 자연과학과 한의학 적성을 확인하고, 고1부터 진로 방향을 다시 세워 탐구 활동을 꾸준히 쌓았습니다. 수능최저가 있는 학종으로 합격했습니다.</p></li>
+    <li class="trip"><span class="from"><b>일반고, 진로 미정</b>꿈도 의욕도 없던 학생</span><span class="rail" aria-hidden="true"></span><h3>4년제 간호학과</h3><p>사람을 돌보는 기질을 확인하고 간호사를 목표로 정했습니다. 공부할 이유가 생기자 내신을 3.2까지 올려 4년제 간호 6곳 중 4곳에 합격했습니다.</p></li>
+    <li class="trip"><span class="from"><b>일반고, 고1 8등급</b>장교가 꿈이던 학생</span><span class="rail" aria-hidden="true"></span><h3>군사학과</h3><p>3년 로드맵으로 성적을 6등급까지 올리고, 생기부를 두 방향으로 설계하며 체력검정과 압박면접까지 준비했습니다.</p></li>
+    <li class="trip"><span class="from"><b>대학 3학년, 분교 재학</b>전공이 맞지 않던 대학생</span><span class="rail" aria-hidden="true"></span><h3>본교 편입</h3><p>적성을 다시 진단해 맞는 전공을 찾고 편입 전략을 세워, 4학년 진급과 함께 본교로 옮겼습니다.</p></li>
+  </ol>
+  <p class="disc">결과는 학생마다 다릅니다. 합격을 약속하지 않으며, 학생에게 맞는 선택을 함께 찾습니다.</p>
+</div></section>
+
+<section class="sec info paper" id="info"><div class="wrap">
+  <h2>학부모가 먼저 읽어 보실 진로·진학 자료</h2>
+  <p class="lead">연구소가 만든 무료 전자책과, 상담실에서 자주 받는 질문을 풀어 쓴 칼럼입니다.</p>
+  <figure class="shelfart">
+    <img src="img/shelf.jpg" alt="와이튜브 전자책이 꽂힌 책장" width="2000" height="857" loading="lazy">
+    <div class="slot" role="tablist" aria-label="와이튜브 전자책">
+      <button class="bk" role="tab" aria-selected="true" data-n="0" style="--h:96%"><span>지역의사제 지도</span></button>
+      <button class="bk b2" role="tab" aria-selected="false" data-n="1" style="--h:88%"><span>간호학과 가이드</span></button>
+      <button class="bk b3" role="tab" aria-selected="false" data-n="2" style="--h:92%"><span>보건계열 학과</span></button>
+    </div>
+  </figure>
+  <div class="shelf2">
+    <div class="bookinfo" aria-live="polite"><img class="bcover" id="bkimg" src="img/books/b1.jpg" alt="" width="600" height="800"><div>
+      <p class="cnt" id="bkc">1 / 3권</p>
+      <h3 id="bkt">2027 전국 지역의사제 지도</h3>
+      <p class="meta" id="bkm">무료 전자책, 22쪽</p>
+      <p id="bkd">지역별 지역의사제와 지역인재 선발 인원, 지원 요건을 학부모 눈높이로 정리했습니다.</p>
+      <a href="https://pf.kakao.com/_ixfBXn/chat" target="_blank" rel="noopener">카톡에서 무료로 받기</a>
+      <p class="hint">책장의 책등을 누르면 다른 책을 볼 수 있어요.</p>
+    </div></div>
+    <div class="cols">
+      <p class="lab">연구소 칼럼</p>
+      <article class="col"><h3>전국 지역별 입시 지도</h3><p>같은 내신이라도 사는 지역에 따라 열리는 문이 다릅니다. 지역인재 전형과 지역의사제를 지역별로 나눠, 우리 아이가 쓸 수 있는 카드를 정리했습니다.</p><span class="by">서지원 연구소장 연재</span></article>
+      <article class="col"><h3>내신 4~6등급에서 간호학과 가는 길</h3><p>간호학과는 4년제와 전문대가 같은 면허로 이어집니다. 등급대별로 현실적인 지원 조합과 면접 준비를 풀었습니다.</p><span class="by">서지원 연구소장 연재</span></article>
+      <article class="col"><h3>보건계열 학과, 무엇이 다른가</h3><p>임상병리, 물리치료, 방사선, 치위생. 이름은 비슷해도 하는 일과 맞는 기질이 다릅니다.</p><span class="by">서지원 연구소장 연재</span></article>
+      <a href="https://blog.naver.com/waitube" target="_blank" rel="noopener">블로그에서 칼럼 모두 보기</a>
+    </div>
+  </div>
+</div></section>
+
+<section class="sec paper" id="consult"><div class="wrap">
+  <h2>상담은 카톡 한 마디로 시작합니다</h2>
+  <p class="lead">전화가 부담스러우셔도 괜찮습니다. 카톡만으로 끝까지 진행할 수 있습니다.</p>
+  <div class="cg">
+    <ol class="how">
+      <li><b>카톡 채널 @waitube에 네 가지 보내기</b><span>학년, 학교 유형, 내신 등급, 관심 계열이나 고민</span></li>
+      <li><b>무료 3줄 진단 받기</b><span>지금 성적으로 가능한 진로와 학과 방향을 짧게 답해 드립니다.</span></li>
+      <li><b>필요하면 리포트와 1:1 상담</b><span>리포트를 받은 뒤 대면 또는 화상 상담을 예약합니다.</span></li>
+    </ol>
+    <div class="where"><h3>상담 방법</h3><dl>
+      <dt>비대면</dt><dd>전국 어디서나 카톡, 화상, 전화 상담</dd>
+      <dt>대면</dt><dd>경기 성남시 분당 상담실, 충남 부여 상담실 (예약제)</dd>
+      <dt>시간</dt><dd>카톡 채널 문의 9시~22시, 연중 접수</dd>
+    </dl><a class="btn btn-hl" href="https://pf.kakao.com/_ixfBXn/chat" target="_blank" rel="noopener">카톡 상담 열기</a></div>
+  </div>
+</div></section>
+
+<section class="sec about" id="about"><div class="wrap ag">
+  <figure class="photo"><img src="img/seo.jpg" alt="와이튜브 진로진학연구소 서지원 연구소장" width="413" height="531"></figure>
+  <div>
+    <p class="role">와이튜브 진로진학연구소장</p>
+    <h2>서지원</h2>
+    <p class="cred">1994년 강남에서 수학 과외로 입시를 시작해 30년 넘게 진로진학을 상담해 왔습니다.</p>
+    <p class="quote">명문대 간판만으로는 아이의 미래가 보장되지 않습니다. 꿈이 명사가 아닌 동사가 될 때, 아이는 비로소 스스로 걸어갑니다.</p>
+    <div class="creds">
+      <div><h3>학력</h3><ul>
+        <li>고려대학교 졸업</li>
+        <li>동방대학원대학교 미래예측학 박사</li>
+        <li>California Union University 동양의학 석사<small>Master of Science in Oriental Medicine, 2004</small></li>
+      </ul></div>
+      <div><h3>진로·학습 지도 자격</h3><ul>
+        <li>와이튜브 퍼스널 커리어 디자이너 1급·2급 운영<small>와이튜브가 만들고 관리하는 등록 민간자격, 제2026-006949호</small></li>
+        <li>진로적성 지도사, 지문적성진로 지도사</li>
+        <li>자기주도학습지도사 1급, 인성지도사 1급<small>한국원격교육진흥원, 2016</small></li>
+      </ul></div>
+      <div><h3>상담·보건 자격</h3><ul>
+        <li>사회복지사 1급<small>보건복지부, 2007</small></li>
+        <li>치과기공사 면허<small>보건복지부, 2003</small></li>
+        <li>피해상담사 2급<small>한국피해자지원협회, 2013</small></li>
+      </ul></div>
+      <div><h3>타고난 기질 분석</h3><ul>
+        <li>기질 분석 자격, 중앙학술위원<small>2007</small></li>
+      </ul><h3 style="margin-top:22px">해외 진학 연계</h3><ul>
+        <li>우즈베키스탄 임플스 의과대학 진학 트랙 운영</li>
+      </ul></div>
+      <div class="wide"><h3>강연과 컨설팅 활동</h3>
+        <ul class="talks"><li><b>금산·부여</b>학부모 아카데미</li><li><b>금강대학교</b>진로진학 컨설팅</li><li><b>경기교육청</b>특별교육이수기관 진로 로드맵</li><li><b>용인고</b>실패하지 않는 입시전략</li><li><b>구성고</b>입시 전략과 컨설팅 로드맵</li><li><b>일산고</b>입시는 끝이 아닌 시작</li><li><b>영상고</b>진로 로드맵</li><li><b>성남고</b>입시는 끝이 아닌 시작</li><li><b>성남 안나의집</b>청소년 선도 '아지트 프로젝트'</li></ul>
+      </div>
+    </div>
+  </div>
+</div></section>
+
+<section class="sec paper final"><div class="wrap">
+  <div><img class="final-pic" src="img/aud/together.jpg" alt="노란 길 끝의 깃발을 함께 바라보는 엄마와 아이" width="900" height="900" loading="lazy"><h2>우리 아이 기질과 성적으로 어떤 길이 열려 있을까요?</h2></div>
+  <div><p>4분짜리 무료 진단으로 먼저 확인해 보세요. 결과를 카톡으로 보내 주시면 첫 방향을 짚어 드립니다.</p>
+  <div class="cta"><a class="btn btn-hl" href="diag.html" target="_blank" rel="noopener">무료 진단 시작하기</a><a class="btn btn-ln" href="https://blog.naver.com/waitube" target="_blank" rel="noopener">블로그 둘러보기</a></div></div>
+</div></section>
+</main>
+
+<footer><div class="wrap">
+  <div>
+    <p><b>와이튜브 진로진학연구소</b></p>
+    <p>대표 서지원, 사업자등록번호 478-10-02189</p>
+    <p>통신판매업신고 제2022-성남분당A-0424호</p>
+    <p>경기도 성남시 분당구 벌말로 33, 201호</p>
+    <p>전화 010-9704-3342, 이메일 waitube@naver.com</p>
+    <p style="margin-top:12px">와이튜브 퍼스널 커리어 디자이너(1급·2급): 등록 민간자격, 등록번호 제2026-006949호, 자격관리기관 와이튜브. 국가공인자격이 아닙니다.</p>
+    <p>© 2026 와이튜브</p>
+  </div>
+  <div>
+    <p><b>와이튜브 채널</b></p>
+    <div class="links"><a href="https://pf.kakao.com/_ixfBXn" target="_blank" rel="noopener">카톡 채널 @waitube</a><a href="https://blog.naver.com/waitube" target="_blank" rel="noopener">블로그</a><a href="https://cafe.naver.com/waitube" target="_blank" rel="noopener">카페</a></div>
+  </div>
+</div></footer>
+
+<div class="msticky" role="region" aria-label="빠른 시작"><a class="btn btn-ink" href="diag.html" target="_blank" rel="noopener">무료 진단</a><a class="btn btn-hl" href="https://pf.kakao.com/_ixfBXn/chat" target="_blank" rel="noopener">카톡 상담</a></div>
+
+<script>
+const t=document.getElementById('mtog'),d=document.getElementById('drawer');
+t.addEventListener('click',()=>{const o=d.classList.toggle('open');t.setAttribute('aria-expanded',String(o))});
+d.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{d.classList.remove('open');t.setAttribute('aria-expanded','false')}));
+
+const PLANS={
+ care:[["적성","남을 돕고 보살필 때 힘이 나요","사회형, 탐구형이 함께 높게 나온 아이"],["직업","간호사","사람을 직접 돌보고, 전문 면허로 오래 일하는 직업"],["학과","간호학과","4년제와 전문대 모두 같은 간호사 국가시험으로 이어집니다"],["학교","지금 성적으로 짠 조합","내신과 모의고사를 보고 4년제와 전문대를 섞어 지원 조합을 짭니다"],["오늘 할 일","고2라면","생명과학 선택, 돌봄 관련 봉사와 탐구 활동, 면접 대비 말하기 연습"]],
+ lead:[["적성","몸을 쓰고 앞에서 이끌 때 빛나요","진취형, 실재형이 높고 규칙을 잘 지키는 아이"],["직업","군 장교","팀을 이끌고 책임지는 일을 오래 하는 직업"],["학과","군사학과","대학 군사학과를 거쳐 장교로 임관하는 길"],["학교","지금 성적으로 짠 조합","성적과 함께 체력검정과 면접이 중요한 전형을 고릅니다"],["오늘 할 일","고1이라면","체력 기록 관리, 리더 경험이 담긴 학교 활동, 3년 성적 계획"]],
+ make:[["적성","손으로 만들고 고칠 때 몰입해요","실재형, 탐구형이 높은 아이"],["직업","기계·전기 엔지니어","눈에 보이는 결과물을 만드는 기술 직업"],["학과","기계공학과, 전기공학과","4년제 공학과와 전문대 기술 학과를 함께 봅니다"],["학교","지금 성적으로 짠 조합","수학 성적 흐름을 보고 공학 계열 지원 범위를 정합니다"],["오늘 할 일","중3이라면","수학 기초 다지기, 만들기·코딩 동아리, 고교 유형 정하기"]]
+};
+function showPlan(k){document.getElementById('plan').innerHTML=PLANS[k].map(r=>'<li><span class="k">'+r[0]+'</span><b>'+r[1]+'</b><p>'+r[2]+'</p></li>').join('');
+ document.querySelectorAll('.tab').forEach(t=>t.setAttribute('aria-selected',t.dataset.k===k))}
+document.querySelectorAll('.tab').forEach(t=>t.addEventListener('click',()=>showPlan(t.dataset.k)));
+showPlan('care');
+
+
+const BOOKS=[["2027 전국 지역의사제 지도","무료 전자책, 22쪽","지역별 지역의사제와 지역인재 선발 인원, 지원 요건을 학부모 눈높이로 정리했습니다."],["내신 4~6등급 간호학과 가이드","무료 전자책, 14쪽","4년제와 전문대, 생기부, 면접, 지원 전략까지 담았습니다."],["보건계열 학과, 무엇이 다른가","무료 전자책, 14쪽","임상병리, 방사선, 물리치료, 작업치료, 치위생, 치기공, 응급구조, 보건의료정보까지 여덟 학과의 하는 일과 맞는 아이를 흥미 유형과 함께 비교했습니다."]];
+document.querySelectorAll('.bk[data-n]').forEach(b=>b.addEventListener('click',()=>{const i=+b.dataset.n,B=BOOKS[i];
+ document.querySelectorAll('.bk[data-n]').forEach(o=>o.setAttribute('aria-selected',o===b));
+ document.getElementById('bkc').textContent=(i+1)+' / 3권';document.getElementById('bkt').textContent=B[0];document.getElementById('bkm').textContent=B[1];document.getElementById('bkd').textContent=B[2];document.getElementById('bkimg').src='img/books/b'+(i+1)+'.jpg'}));
+</script>
+</body>
+</html>

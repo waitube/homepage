@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>와이튜브 무료 간단 진단</title>
+<meta name="theme-color" content="#233129">
+<meta name="claude:search" content="와이튜브 무료 간단 진단 앱 시안입니다. 흥미 12문항과 학습 성향 8문항, 모두 20문항에 답하면 어울리는 계열 3가지와 직업, 학과, 학습 성향 요약을 바로 보여 주고, 결과를 카카오톡 채널로 보내 상담으로 이어지게 합니다.">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/noto-serif-kr@5.3.2/900.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/wanted-sans@1.0.3/fonts/webfonts/variable/split/WantedSansVariable.css">
+<style>
+:root{color-scheme:light;--pine:#233129;--pine2:#2E3F36;--paper:#F5F6F2;--ink:#16201B;--hl:#F2D35B;--moss:#5C6B63;--line:#D5DBD4;--mist:#E8ECE6;
+--serif:"Noto Serif KR","Nanum Myeongjo",serif;--sans:"Wanted Sans Variable","Wanted Sans",Pretendard,"Apple SD Gothic Neo","Malgun Gothic",sans-serif}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%}
+body{background:var(--paper);color:var(--ink);font:17px/1.65 var(--sans);word-break:keep-all;-webkit-font-smoothing:antialiased}
+button,input,select{font:inherit;color:inherit}
+h1,h2,h3{font-family:var(--serif);font-weight:900;letter-spacing:-.035em;line-height:1.2;margin:0;text-wrap:balance}
+p{margin:0}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.app{max-width:560px;margin:0 auto;min-height:100%;display:flex;flex-direction:column;background:var(--paper)}
+@media(min-width:600px){body{background:var(--mist)}.app{box-shadow:0 0 0 1px var(--line)}}
+.bar{background:var(--pine);color:#fff;display:flex;align-items:center;gap:10px;padding:14px 20px;position:sticky;top:0;z-index:5}
+.logo{display:flex;align-items:center;gap:9px;font-weight:750;font-size:16px;text-decoration:none}
+.bars{display:flex;align-items:flex-end;gap:2px;height:22px;padding:4px 5px;background:#fff;border-radius:3px}
+.bars i{display:block;background:var(--ink);height:100%}
+.back{margin-left:auto;background:none;border:0;color:#c9d3cd;font-size:15px;padding:6px 0;cursor:pointer}
+.back[hidden]{display:none}
+main{flex:1;display:flex;flex-direction:column}
+.screen{flex:1;display:flex;flex-direction:column;padding:28px 22px 32px}
+.screen[hidden]{display:none}
+.btn{display:flex;align-items:center;justify-content:center;width:100%;min-height:56px;border:0;border-radius:2px;font-weight:700;font-size:17px;cursor:pointer;text-decoration:none}
+.btn-hl{background:var(--hl);color:var(--ink)}
+.btn-ink{background:var(--ink);color:#fff}
+.btn-ln{background:transparent;box-shadow:inset 0 0 0 1.5px currentColor}
+.btn:disabled{opacity:.4;cursor:default}
+.mute{color:var(--moss)}
+.small{font-size:14px;color:var(--moss)}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* 소개 */
+#intro{background:var(--pine);color:#fff}
+#intro h1{font-size:40px;margin-top:8px}
+#intro .lead{color:#c9d3cd;margin-top:16px}
+.facts{display:flex;gap:0;margin:28px 0;border-top:1px solid #ffffff33;border-bottom:1px solid #ffffff33}
+.facts div{flex:1;padding:14px 0}
+.facts div+div{border-left:1px solid #ffffff33;padding-left:14px}
+.facts b{display:block;font-family:var(--serif);font-size:26px;color:#fff}
+.facts span{font-size:14px;color:#9fb0a7}
+.six{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;margin:0 0 26px}
+.six figure{margin:0}
+.six img{display:block;width:100%;height:auto;aspect-ratio:1/1;object-fit:cover;border-radius:6px;background:#F6F2E7}
+.six figcaption{font-size:11.5px;color:#c9d3cd;text-align:center;margin-top:4px}
+.mini-route{list-style:none;margin:0 0 28px;padding:0 0 0 30px;position:relative}
+.mini-route::before{content:"";position:absolute;left:7px;top:10px;bottom:10px;width:3px;background:var(--hl)}
+.mini-route li{position:relative;padding:5px 0;color:#e3e9e5;font-size:15px}
+.mini-route li::before{content:"";position:absolute;left:-30px;top:10px;width:17px;height:17px;border-radius:50%;background:var(--pine);box-shadow:inset 0 0 0 4px var(--hl)}
+.mini-route b{color:#fff}
+.promise{font-size:14px;color:#9fb0a7;margin-top:auto;padding-top:20px}
+#intro .btn{margin-top:20px}
+
+/* 기본 정보 */
+.field{margin-top:22px}
+.field label{display:block;font-weight:700;margin-bottom:8px}
+.field input,.field select{width:100%;min-height:54px;padding:0 14px;border:1.5px solid var(--line);background:#fff;border-radius:2px}
+.field input:focus,.field select:focus{border-color:var(--ink);outline:none}
+.field .hint{font-size:14px;color:var(--moss);margin-top:6px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{min-height:46px;padding:0 16px;border:1.5px solid var(--line);background:#fff;border-radius:2px;cursor:pointer;font-weight:600}
+.chip[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}
+.foot{margin-top:auto;padding-top:28px}
+
+/* 문항 */
+.progress{position:relative;height:20px;margin:0 0 30px}
+.progress .track,.progress .fill{position:absolute;left:0;top:8px;height:4px;background:var(--line);right:0}
+.progress .fill{background:var(--hl);right:auto;transition:width .3s}
+.progress .dot{position:absolute;top:2px;width:16px;height:16px;border-radius:50%;background:var(--paper);box-shadow:inset 0 0 0 4px var(--hl);transform:translateX(-8px);transition:left .3s}
+.count{display:flex;justify-content:space-between;font-size:14px;color:var(--moss);margin-bottom:10px}
+.part{font-weight:700;color:var(--ink)}
+.q{font-size:27px;line-height:1.4;margin:6px 0 28px;min-height:3em}
+.opts{display:flex;flex-direction:column;gap:10px}
+.opt{text-align:left;min-height:62px;padding:14px 18px;background:#fff;border:1.5px solid var(--line);border-radius:2px;cursor:pointer;font-size:17px;line-height:1.45;display:flex;align-items:center;gap:14px}
+.opt:hover{border-color:var(--moss)}
+.opt[aria-pressed=true]{border-color:var(--ink);background:var(--ink);color:#fff}
+.opt .r{flex:none;width:22px;height:22px;border-radius:50%;box-shadow:inset 0 0 0 2px var(--line);background:#fff}
+.opt[aria-pressed=true] .r{box-shadow:inset 0 0 0 6px var(--hl);background:var(--ink)}
+.vs{text-align:center;font-size:14px;color:var(--moss);margin:-2px 0}
+.qnote{font-size:14px;color:var(--moss);margin-top:18px}
+
+/* 타고난 기질 */
+.optional{display:inline-block;font-size:14px;font-weight:700;border-top:2px solid var(--hl);padding-top:2px;margin-bottom:12px}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.field .check{display:flex;gap:10px;align-items:center;margin-top:14px;font-size:15px;font-weight:500}
+.check input{width:20px;height:20px;margin-top:3px;accent-color:var(--ink)}
+
+/* 결과 */
+#result{padding-top:0;padding-inline:0}
+.r-head{background:var(--pine);color:#fff;padding:30px 22px 34px}
+.r-head .who{color:#9fb0a7;font-size:15px}
+.r-fig{margin:18px 0 0;border-radius:12px;overflow:hidden;background:#F6F2E7;aspect-ratio:1/1}
+.r-fig img{display:block;width:100%;height:100%;object-fit:cover}
+.r-type{margin-top:18px;font-size:15px;color:var(--hl);font-weight:700}
+.path{display:grid;grid-template-columns:76px minmax(0,1fr);gap:0 16px}
+.path .thumb{grid-row:1/4;width:76px;height:76px;border-radius:10px;overflow:hidden;background:#F6F2E7}
+.path .thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.path .chain{grid-column:1/-1}
+.r-head h1{font-size:32px;margin-top:8px}
+.r-head .codes{display:flex;gap:8px;margin-top:20px;flex-wrap:wrap}
+.r-head .codes span{border-top:3px solid var(--hl);padding-top:6px;font-weight:700;margin-right:12px}
+.r-body{padding:0 22px 36px}
+.r-sec{padding-top:34px}
+.r-sec>h2{font-size:23px;margin-bottom:6px}
+.r-sec>.mute{font-size:15px;margin-bottom:18px}
+.bars6{display:grid;gap:9px}
+.b6{display:grid;grid-template-columns:5.5em 1fr 2.2em;gap:10px;align-items:center;font-size:15px}
+.b6 .t{height:10px;background:var(--mist);position:relative}
+.b6 .t i{position:absolute;left:0;top:0;bottom:0;background:var(--line)}
+.b6.top .t i{background:var(--ink)}
+.b6.top{font-weight:700}
+.b6 .n{text-align:right;color:var(--moss);font-variant-numeric:tabular-nums}
+.paths{list-style:none;margin:0;padding:0;border-top:2px solid var(--ink)}
+.path{padding:20px 0;border-bottom:1px solid var(--line)}
+.path h3{font-size:22px}
+.path .why{color:var(--moss);font-size:15px;margin-top:4px}
+.chain{list-style:none;margin:16px 0 0;padding:0 0 0 28px;position:relative}
+.chain::before{content:"";position:absolute;left:6px;top:12px;bottom:14px;width:3px;background:var(--hl)}
+.chain li{position:relative;padding:3px 0 10px;font-size:15px}
+.chain li::before{content:"";position:absolute;left:-28px;top:7px;width:15px;height:15px;border-radius:50%;background:var(--paper);box-shadow:inset 0 0 0 4px var(--hl)}
+.chain li:last-child::before{box-shadow:inset 0 0 0 4px var(--line)}
+.chain b{display:block;font-size:13px;color:var(--moss);font-weight:600}
+.styles{margin:0;padding:0;list-style:none;border-top:2px solid var(--ink)}
+.styles li{padding:16px 0;border-bottom:1px solid var(--line)}
+.styles b{display:block;font-size:18px}
+.styles span{color:var(--moss);font-size:15px}
+.note{background:var(--mist);padding:16px 18px;font-size:14px;color:var(--moss);margin-top:30px}
+.next{background:var(--ink);color:#fff;margin:34px -22px 0;padding:30px 22px}
+.next h2{font-size:24px}
+.next p{color:#c9d3cd;font-size:15px;margin:10px 0 20px}
+.next .btn+.btn{margin-top:10px}
+.copied{font-size:14px;color:var(--hl);margin-top:10px;min-height:1.4em}
+.fallback{width:100%;height:150px;margin-top:10px;font-size:13px;padding:10px;border:0;background:#ffffff14;color:#fff}
+.fallback[hidden]{display:none}
+.again{display:block;margin:24px auto 0;background:none;border:0;color:var(--moss);text-decoration:underline;cursor:pointer;font-size:15px}
+</style>
+</head>
+<body>
+<div class="app">
+<header class="bar">
+  <span class="logo"><span class="bars" aria-hidden="true"><i style="width:3px"></i><i style="width:1px"></i><i style="width:4px"></i><i style="width:1px"></i><i style="width:2px"></i><i style="width:1px"></i><i style="width:3px"></i></span>와이튜브 간단 진단</span>
+  <button class="back" id="back" hidden>이전</button>
+</header>
+<main>
+
+<section class="screen" id="intro">
+  <p class="small" style="color:#9fb0a7">무료, 회원가입 없음</p>
+  <h1>우리 아이,<br>어디서 출발할까요?</h1>
+  <p class="lead">와이튜브는 성적이 아니라 아이의 적성에서 출발합니다. 20문항에 답하면 어울리는 계열 3가지와 직업, 학과를 바로 보여 드립니다.</p>
+  <div class="facts"><div><b>20</b><span>문항</span></div><div><b>4분</b><span>걸리는 시간</span></div><div><b>바로</b><span>결과 확인</span></div></div>
+  <div class="six" aria-label="결과로 만나게 될 여섯 가지 유형"><figure><img src="img/types/R.jpg" alt="" width="960" height="960"><figcaption>실재형</figcaption></figure><figure><img src="img/types/I.jpg" alt="" width="960" height="960"><figcaption>탐구형</figcaption></figure><figure><img src="img/types/A.jpg" alt="" width="960" height="960"><figcaption>예술형</figcaption></figure><figure><img src="img/types/S.jpg" alt="" width="960" height="960"><figcaption>사회형</figcaption></figure><figure><img src="img/types/E.jpg" alt="" width="960" height="960"><figcaption>진취형</figcaption></figure><figure><img src="img/types/C.jpg" alt="" width="960" height="960"><figcaption>관습형</figcaption></figure></div>
+  <ol class="mini-route">
+    <li><b>흥미 12문항</b> 어떤 활동에 끌리는지</li>
+    <li><b>학습 성향 8문항</b> 어떻게 공부할 때 편한지</li>
+    <li><b>결과 요약</b> 계열, 직업, 학과까지</li>
+  </ol>
+  <p class="promise">학생이 직접 답할수록 정확합니다. 정답은 없으니 평소 모습대로 골라 주세요. 답변은 이 화면에서만 계산되고, 직접 보내기 전에는 어디에도 저장되지 않습니다. 생활기록부는 받지 않습니다.</p>
+  <button class="btn btn-hl" data-go="info">시작하기</button>
+</section>
+
+<section class="screen" id="info" hidden>
+  <h2 style="font-size:28px">결과에 표시할 이름과 학년</h2>
+  <p class="mute" style="margin-top:8px">별명이어도 괜찮습니다.</p>
+  <div class="field"><label for="name">이름</label><input id="name" autocomplete="off" maxlength="12" placeholder="예: 지우"></div>
+  <div class="field"><label id="gl">학년</label>
+    <div class="chips" role="group" aria-labelledby="gl" id="grades"></div></div>
+  <div class="field"><label for="gpa">내신 등급 (선택)</label>
+    <select id="gpa"><option value="">모르거나 아직 없음</option><option>1~2등급</option><option>3등급대</option><option>4등급대</option><option>5등급대</option><option>6등급 이하</option></select>
+    <p class="hint">학교 추천은 상담에서 이 등급으로 함께 봅니다.</p></div>
+  <div class="foot"><button class="btn btn-ink" id="toQ" disabled>문항 풀기</button></div>
+</section>
+
+<section class="screen" id="quiz" hidden>
+  <div class="progress" aria-hidden="true"><span class="track"></span><span class="fill" id="pf"></span><span class="dot" id="pd"></span></div>
+  <div class="count"><span class="part" id="part"></span><span id="cnt"></span></div>
+  <h2 class="q" id="qt" aria-live="polite"></h2>
+  <div class="opts" id="opts"></div>
+  <p class="qnote" id="qnote"></p>
+</section>
+
+<section class="screen" id="birth" hidden>
+  <span class="optional">선택 항목</span>
+  <h2 style="font-size:28px">타고난 기질도 함께 볼까요?</h2>
+  <p class="mute" style="margin-top:10px">생년월일과 태어난 시각을 알려 주시면, 상담 때 검사 결과와 타고난 기질을 함께 놓고 봅니다. 건너뛰어도 결과는 그대로 나옵니다.</p>
+  <div class="field"><label for="bd">생년월일</label><input id="bd" type="date" min="2000-01-01" max="2022-12-31"></div>
+  <div class="field"><label for="bt">태어난 시각</label>
+    <div class="row2"><input id="bt" type="time"><select id="cal" aria-label="양력 또는 음력"><option>양력</option><option>음력</option></select></div>
+    <label class="check"><input type="checkbox" id="btu"> 시각은 모릅니다</label></div>
+  <div class="foot"><button class="btn btn-ink" id="toR1">결과 보기</button>
+  <button class="btn" id="skip" style="margin-top:8px;background:none;color:var(--moss);min-height:48px">건너뛰고 결과 보기</button></div>
+</section>
+
+<section class="screen" id="result" hidden>
+  <div class="r-head"><p class="who" id="who"></p><figure class="r-fig"><img id="rimg" alt="" width="960" height="960"></figure><p class="r-type" id="rtype"></p><h1 id="rtitle"></h1><div class="codes" id="codes"></div></div>
+  <div class="r-body">
+    <div class="r-sec"><h2>흥미 점수</h2><p class="mute">각 영역 2문항, 8점 만점입니다.</p><div class="bars6" id="bars"></div></div>
+    <div class="r-sec"><h2>어울리는 계열 3가지</h2><p class="mute">적성에서 직업, 학과, 학교 순으로 거꾸로 이어 봤습니다.</p><ol class="paths" id="paths"></ol></div>
+    <div class="r-sec"><h2>학습 성향</h2><p class="mute">공부할 때 편한 방식입니다. 맞는 방법을 쓰면 같은 시간에 더 오래 버팁니다.</p><ul class="styles" id="styles"></ul></div>
+    <p class="note">이 결과는 20문항으로 본 요약이며 참고 자료입니다. 이것만으로 진로를 정하지 마시고, 고급 리포트와 상담에서 검사 전체와 성적을 함께 놓고 결정하세요.</p>
+    <div class="next">
+      <h2>지금 성적으로 갈 수 있는 학교는 상담에서</h2>
+      <p>결과를 카톡 채널로 보내 주시면, 대표 컨설턴트가 이 결과와 내신을 보고 무료 3줄 진단을 답해 드립니다.</p>
+      <button class="btn btn-hl" id="send">결과 복사하고 카톡 열기</button>
+      <p class="copied" id="copied" role="status"></p>
+      <textarea class="fallback" id="fb" readonly hidden aria-label="복사할 결과 내용"></textarea>
+      <a class="btn btn-ln" href="https://pf.kakao.com/_ixfBXn/chat" target="_blank" rel="noopener">고급 리포트 문의하기</a>
+    </div>
+    <button class="again" id="again">처음부터 다시 하기</button>
+  </div>
+</section>
+
+</main>
+</div>
+
+<script>
+const KAKAO="https://pf.kakao.com/_ixfBXn/chat";
+const TYPES={
+ R:{n:"실재형",f:"공학·기술 계열",why:"손으로 만들고 고치며 결과를 눈으로 확인할 때 힘이 납니다.",job:"기계·전기 엔지니어, 자동차 정비, 로봇·드론 기술자",dept:"기계공학과, 전기공학과, 자동차과, 항공정비과"},
+ I:{n:"탐구형",f:"자연·의약·연구 계열",why:"원리를 파고들고 답을 스스로 찾아낼 때 오래 집중합니다.",job:"연구원, 약사, 임상병리사, 데이터 분석가",dept:"화학과, 생명과학과, 임상병리학과, 통계학과"},
+ A:{n:"예술형",f:"예술·디자인·미디어 계열",why:"자기만의 방식으로 표현할 수 있을 때 가장 빛납니다.",job:"디자이너, 웹툰 작가, 영상 PD, 작가",dept:"시각디자인과, 만화애니메이션과, 미디어영상학과, 문예창작과"},
+ S:{n:"사회형",f:"교육·보건·복지 계열",why:"누군가를 돕고 가르치며 고맙다는 말을 들을 때 힘이 납니다.",job:"간호사, 교사, 사회복지사, 물리치료사",dept:"간호학과, 유아교육과, 사회복지학과, 물리치료학과"},
+ E:{n:"진취형",f:"경영·법·리더십 계열",why:"사람을 이끌고 목표를 이뤄 낼 때 의욕이 커집니다.",job:"경영인, 마케터, 경찰 간부, 군 장교",dept:"경영학과, 경찰행정학과, 군사학과, 광고홍보학과"},
+ C:{n:"관습형",f:"행정·회계·사무 계열",why:"정해진 기준대로 꼼꼼히 맞춰 갈 때 실수 없이 잘 해냅니다.",job:"공무원, 회계사, 세무사, 보건 행정가",dept:"행정학과, 회계학과, 세무학과, 보건행정학과"}
+};
+const ORDER=["R","I","A","S","E","C"];
+const Q=[
+ {k:"h",t:"R",q:"부품을 하나하나 맞춰서 복잡한 기계를 조립하기"},
+ {k:"h",t:"I",q:"수학 문제를 새로운 방법으로 풀 때까지 파고들기"},
+ {k:"h",t:"A",q:"친구들이 좋아할 만한 만화 그리기"},
+ {k:"h",t:"S",q:"어린아이들에게 무언가를 가르쳐 주기"},
+ {k:"h",t:"E",q:"여러 사람을 이끄는 리더 역할 맡기"},
+ {k:"h",t:"C",q:"용돈을 어디에 썼는지 하나하나 기록하고 정리하기"},
+ {k:"h",t:"R",q:"집에서 고장 난 곳을 찾아내 직접 고치기"},
+ {k:"h",t:"I",q:"과학실에서 하루 종일 실험하기"},
+ {k:"h",t:"A",q:"누구나 좋아할 시나 이야기 쓰기"},
+ {k:"h",t:"S",q:"도움이 필요한 사람을 돌보는 곳에서 일하기"},
+ {k:"h",t:"E",q:"새 상품을 사람들에게 홍보해서 사고 싶게 만들기"},
+ {k:"h",t:"C",q:"들어온 물건의 개수와 가격이 맞는지 꼼꼼히 확인하기"},
+ {k:"s",t:"EI",q:"무언가를 할 때 나는",a:"여럿이 팀으로 할 때가 편하다",b:"혼자나 두세 명이 할 때가 편하다"},
+ {k:"s",t:"SN",q:"더 마음이 가는 쪽은",a:"지금 눈앞에 있는 일이 먼저다",b:"앞으로 될 수 있는 일이 더 궁금하다"},
+ {k:"s",t:"TF",q:"친구와 다툼이 생기면 나는",a:"누구 말이 사실에 맞는지 먼저 따진다",b:"서로 마음이 어땠는지 먼저 살핀다"},
+ {k:"s",t:"JP",q:"숙제나 수행평가는",a:"미리미리 조금씩 끝내 둔다",b:"마감이 다가와야 집중이 잘 된다"},
+ {k:"s",t:"EI",q:"내 생각이 생기면",a:"사람들에게 말로 꺼내는 게 좋다",b:"일단 마음속에서 정리해 둔다"},
+ {k:"s",t:"SN",q:"학교 가는 길이라면",a:"늘 다니던 익숙한 길이 좋다",b:"가끔은 처음 가 보는 길로 가고 싶다"},
+ {k:"s",t:"TF",q:"무언가를 결정할 때 나는",a:"이치에 맞는지, 논리를 본다",b:"내게 중요한 것과 사람을 본다"},
+ {k:"s",t:"JP",q:"여행을 간다면",a:"일정을 꼼꼼히 짜 둔 여행이 편하다",b:"그때그때 정하는 여행이 좋다"}
+];
+const STY={
+ EI:{a:["함께할 때 힘이 나요","스터디 친구나 질문할 사람이 있을 때 오래 갑니다. 배운 내용을 말로 설명해 보면 기억에 남습니다."],b:["혼자일 때 깊어져요","조용한 곳에서 혼자 정리하는 시간이 필요합니다. 노트에 쓰며 생각을 정리하면 효과가 큽니다."],m:["상황 따라 달라요","혼자 공부와 함께 공부를 섞어 쓰면 좋습니다. 개념은 혼자, 확인은 친구와 해 보세요."]},
+ SN:{a:["눈앞의 사실부터","예시와 기출 문제부터 풀고 원리로 올라가는 순서가 편합니다."],b:["큰 그림부터","단원 전체 흐름을 먼저 보고 세부로 들어가면 이해가 빠릅니다."],m:["둘 다 써요","개념 지도와 문제 풀이를 번갈아 하면 잘 맞습니다."]},
+ TF:{a:["이유가 납득돼야 움직여요","왜 해야 하는지 근거를 알려 주면 스스로 계획을 세웁니다."],b:["마음이 움직여야 시작해요","믿어 주는 사람과 칭찬이 큰 힘이 됩니다. 목표를 사람과 연결해 보세요."],m:["논리와 마음 둘 다","이유를 설명해 주고, 해낸 것을 함께 인정해 주면 좋습니다."]},
+ JP:{a:["계획대로 갈 때 편해요","주간 계획표를 직접 짜게 하면 잘 지킵니다. 계획이 틀어질 때 대안만 함께 정해 두세요."],b:["몰입할 때 몰아서 해요","긴 계획보다 짧은 마감을 여러 개 두는 방식이 맞습니다."],m:["계획 반, 유연 반","큰 틀만 정하고 하루 단위는 그날 정하는 방식이 좋습니다."]}
+};
+const S={name:"",grade:"",gpa:"",ans:Array(Q.length).fill(null),i:0,birth:""};
+const $=id=>document.getElementById(id);
+let hist=[];
+function show(id,push=true){
+  const cur=document.querySelector(".screen:not([hidden])");
+  if(push&&cur&&cur.id!==id)hist.push(cur.id);
+  document.querySelectorAll(".screen").forEach(s=>s.hidden=s.id!==id);
+  $("back").hidden=!(id==="info"||id==="quiz"||id==="birth");
+  window.scrollTo(0,0);
+}
+document.querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>show(b.dataset.go));
+// 학년
+["중1","중2","중3","고1","고2","고3","N수"].forEach(g=>{const b=document.createElement("button");b.className="chip";b.textContent=g;b.setAttribute("aria-pressed","false");b.onclick=()=>{S.grade=g;document.querySelectorAll("#grades .chip").forEach(c=>c.setAttribute("aria-pressed",c===b));check()};$("grades").append(b)});
+$("name").oninput=check;
+function check(){$("toQ").disabled=!($("name").value.trim()&&S.grade)}
+$("toQ").onclick=()=>{S.name=$("name").value.trim();S.gpa=$("gpa").value;S.i=0;show("quiz");renderQ()};
+function renderQ(){
+  const q=Q[S.i],n=S.i+1,pct=(S.i/(Q.length-1))*100;
+  $("pf").style.width=pct+"%";$("pd").style.left=pct+"%";
+  $("cnt").textContent=n+" / "+Q.length;
+  $("part").textContent=q.k==="h"?"흥미":"학습 성향";
+  $("qt").textContent=q.k==="h"?q.q:q.q;
+  $("qnote").textContent=q.k==="h"?"이런 활동을 해 본다면 어떨까요? 잘하는지보다 끌리는지로 답해 주세요.":"둘 중 평소의 나와 더 가까운 쪽을 골라 주세요.";
+  const box=$("opts");box.innerHTML="";
+  const opts=q.k==="h"?[["해 보고 싶다",2],["그저 그렇다",1],["별로 끌리지 않는다",0]]:[[q.a,"a"],[q.b,"b"]];
+  opts.forEach(([label,val],j)=>{
+    if(q.k==="s"&&j===1){const v=document.createElement("p");v.className="vs";v.textContent="또는";box.append(v)}
+    const b=document.createElement("button");b.className="opt";b.innerHTML='<span class="r"></span><span></span>';b.lastChild.textContent=label;
+    b.setAttribute("aria-pressed",S.ans[S.i]===val);
+    b.onclick=()=>{S.ans[S.i]=val;box.querySelectorAll(".opt").forEach(o=>o.setAttribute("aria-pressed",o===b));setTimeout(next,220)};
+    box.append(b);
+  });
+}
+function next(){if(S.i<Q.length-1){S.i++;renderQ()}else show("birth")}
+$("back").onclick=()=>{
+  const cur=document.querySelector(".screen:not([hidden])").id;
+  if(cur==="quiz"&&S.i>0){S.i--;renderQ();return}
+  const prev=hist.pop()||"intro";show(prev,false);if(prev==="quiz")renderQ();
+};
+$("btu").onchange=e=>{$("bt").disabled=e.target.checked};
+$("toR1").onclick=()=>{
+  const d=$("bd").value;S.birth="";
+  if(d){S.birth=d.replace(/-/g,".")+" ("+$("cal").value+")"+($("btu").checked||!$("bt").value?", 시각 모름":" "+$("bt").value)}
+  result()};
+$("skip").onclick=()=>{S.birth="";result()};
+function result(){
+  const sc={R:0,I:0,A:0,S:0,E:0,C:0};
+  Q.forEach((q,i)=>{if(q.k==="h")sc[q.t]+=(S.ans[i]??0)*2});
+  const rank=ORDER.slice().sort((x,y)=>sc[y]-sc[x]||ORDER.indexOf(x)-ORDER.indexOf(y));
+  const top=rank.slice(0,3);
+  const ax={EI:[0,0],SN:[0,0],TF:[0,0],JP:[0,0]};
+  Q.forEach((q,i)=>{if(q.k==="s"&&S.ans[i])ax[q.t][S.ans[i]==="a"?0:1]++});
+  $("who").textContent=S.name+" 학생, "+S.grade+(S.gpa?", 내신 "+S.gpa:"");
+  const allLow=sc[top[0]]<=2;
+  $("rtitle").textContent=allLow?"아직 끌리는 활동이 뚜렷하지 않아요":TYPES[top[0]].f+"에서 출발해 보세요";
+  $("rimg").src="img/"+top[0]+".jpg";$("rimg").alt=TYPES[top[0]].n+" 학생 그림";$("rtype").textContent=allLow?"가장 가까운 유형은 "+TYPES[top[0]].n:"우리 아이는 "+TYPES[top[0]].n;
+  $("codes").innerHTML=top.map((t,i)=>"<span>"+(i+1)+"순위 "+TYPES[t].n+"</span>").join("");
+  $("bars").innerHTML=rank.map(t=>'<div class="b6'+(top.includes(t)?" top":"")+'"><span>'+TYPES[t].n+'</span><span class="t"><i style="width:'+(sc[t]/8*100)+'%"></i></span><span class="n">'+sc[t]+'</span></div>').join("");
+  $("paths").innerHTML=top.map(t=>{const T=TYPES[t];return '<li class="path"><span class="thumb"><img src="img/'+t+'.jpg" alt="" loading="lazy"></span><h3>'+T.f+'</h3><p class="why">'+T.why+'</p><ol class="chain"><li><b>직업</b>'+T.job+'</li><li><b>학과</b>'+T.dept+'</li><li><b>학교</b>지금 내신과 모의고사로 갈 수 있는 곳은 상담에서 함께 짭니다</li></ol></li>'}).join("");
+  const sty=Object.keys(ax).map(k=>{const[a,b]=ax[k];const key=a>b?"a":b>a?"b":"m";return STY[k][key]});
+  $("styles").innerHTML=sty.map(s=>"<li><b>"+s[0]+"</b><span>"+s[1]+"</span></li>").join("");
+  if(allLow)$("paths").insertAdjacentHTML("beforebegin",'<p class="mute" style="margin-bottom:14px">점수가 전체적으로 낮게 나왔습니다. 흔한 일이고, 상담에서 다른 검사로 함께 찾아볼 수 있습니다. 아래는 그중 높은 순서입니다.</p>');
+  S.text=["[와이튜브 간단 진단 결과]","이름: "+S.name+" / 학년: "+S.grade+(S.gpa?" / 내신: "+S.gpa:""),
+    "흥미 순위: "+top.map(t=>TYPES[t].n+"("+sc[t]+")").join(" > "),
+    "어울리는 계열: "+top.map(t=>TYPES[t].f).join(", "),
+    "학습 성향: "+sty.map(s=>s[0]).join(" / "),
+    S.birth?"타고난 기질용 생년월일시: "+S.birth:"생년월일시: 입력 안 함",
+    "무료 3줄 진단 부탁드립니다."].join("\n");
+  show("result");hist=[];
+}
+$("send").onclick=async()=>{
+  let ok=false;
+  try{await navigator.clipboard.writeText(S.text);ok=true}catch(e){}
+  if(ok){$("copied").textContent="결과를 복사했습니다. 카톡 채팅창에 붙여넣기 해서 보내 주세요.";$("fb").hidden=true}
+  else{$("copied").textContent="자동 복사가 막혀 있습니다. 아래 글을 길게 눌러 복사한 뒤 카톡에 붙여넣어 주세요.";$("fb").value=S.text;$("fb").hidden=false}
+  window.open(KAKAO,"_blank","noopener");
+};
+$("again").onclick=()=>{S.ans.fill(null);S.i=0;hist=[];show("intro",false)};
+</script>
+</body>
+</html>

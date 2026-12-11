@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>WAI 고급 검사 | 와이튜브 진로진학연구소</title>
+<meta name="claude:search" content="와이튜브 진로진학연구소의 WAI 고급 검사 화면입니다. 개인정보 동의 뒤 1단계 성향 40문항과 흥미 60문항, 양손 엄지 지문 유형 선택, 생년월일시(선택)에 답하면 기기에 중간 저장되고 연구소 저장소로 보내집니다. 휴대폰에 맞춘 한 줄 화면에 솔잎 초록과 노란 진행 선을 씁니다.">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/noto-serif-kr@5.3.2/700.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/wanted-sans@1.0.3/fonts/webfonts/variable/split/WantedSansVariable.css">
+<style>
+/* WAI 고급 검사 = 버전 3 하위 화면
+   VOICE 차분하고 짧게, 학생이 혼자 읽어도 되는 말
+   IDEA  한 줄 노선 위를 한 칸씩 가는 시험지
+   COLOUR/TYPE 버전 3과 같음 (솔잎·종이·세이지·먹·금빛 노랑), 노란색은 진행 선과 주요 버튼만
+   LAYOUT 휴대폰 한 줄, 넓은 화면에서도 560px 가운데 */
+:root{color-scheme:light;--pine:#2F4A3F;--pine2:#3A574B;--paper:#FAFBF8;--sage:#EAF0E8;--ink:#1F2B26;--hl:#EDC24A;--gold:#8F6A10;--moss:#5F6E67;--line:#DDE3DB;--mist:#EEF2EC;
+--serif:"Noto Serif KR","Nanum Myeongjo",serif;--sans:"Wanted Sans Variable","Wanted Sans",Pretendard,"Apple SD Gothic Neo","Malgun Gothic",sans-serif}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;min-height:100%}
+body{background:var(--paper);color:var(--ink);font:17px/1.65 var(--sans);word-break:keep-all;-webkit-font-smoothing:antialiased}
+button,input,select{font:inherit;color:inherit}
+h1,h2,h3{font-family:var(--serif);font-weight:700;letter-spacing:-.025em;line-height:1.3;margin:0;text-wrap:balance}
+p{margin:0}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--hl);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.app{max-width:560px;margin:0 auto;min-height:100vh;display:flex;flex-direction:column;background:var(--paper)}
+@media(min-width:600px){body{background:var(--mist)}.app{box-shadow:0 0 0 1px var(--line)}}
+.btn{display:flex;align-items:center;justify-content:center;width:100%;min-height:54px;border:0;border-radius:8px;font-weight:650;font-size:17px;cursor:pointer;text-decoration:none;padding:0 18px;text-align:center}
+.btn-hl{background:var(--hl);color:var(--ink)}
+.btn-ink{background:var(--pine);color:#fff}
+.btn-ln{background:transparent;box-shadow:inset 0 0 0 1.5px currentColor}
+.btn-tx{background:none;color:var(--moss);min-height:46px;font-weight:500}
+.btn:disabled{opacity:.4;cursor:default}
+.mute{color:var(--moss)}
+.small{font-size:14px;color:var(--moss)}
+</style>
+</head>
+<body>
+<div class="app">
+
+<style>
+.draft{background:var(--hl);color:var(--ink);font-size:13.5px;text-align:center;padding:6px 14px}
+.bar{position:sticky;top:0;z-index:5;background:#FAFBF8f2;backdrop-filter:blur(8px);border-bottom:1px solid var(--line);display:flex;align-items:center;gap:10px;padding:10px 18px}
+.logo{display:flex;align-items:center;gap:9px;text-decoration:none}
+.bars{display:flex;align-items:flex-end;gap:2px;height:24px;padding:4px 5px;background:var(--pine);border-radius:5px}
+.bars i{display:block;background:#fff;height:100%}
+.logo b{font-size:15.5px;font-weight:750}
+.bar .back{margin-left:auto;background:none;border:1px solid var(--line);border-radius:8px;padding:6px 12px;font-size:14px;color:var(--moss);cursor:pointer}
+.bar .back[hidden]{display:none}
+.saved{font-size:12.5px;color:var(--moss);padding:6px 18px 0;min-height:1.6em}
+</style>
+<div class="draft">시안 — 개인정보 동의 문구는 전문가 확인 전 초안입니다</div>
+<header class="bar">
+  <a class="logo" href="report.html" aria-label="리포트 안내로 돌아가기"><span class="bars" aria-hidden="true"><i style="width:3px"></i><i style="width:1px"></i><i style="width:4px"></i><i style="width:1px"></i><i style="width:2px"></i><i style="width:1px"></i><i style="width:3px"></i></span><b>WAI 고급 검사</b></a>
+  <button class="back" id="back" type="button" hidden>이전</button>
+</header>
+<p class="saved" id="saved" role="status"></p>
+
+<main>
+<style>
+.scr{padding:14px 22px 36px;display:flex;flex-direction:column;min-height:calc(100vh - 120px)}
+.scr[hidden]{display:none}
+.scr h1{font-size:clamp(28px,7vw,36px);color:var(--pine);margin-top:6px}
+.scr h2{font-size:26px;color:var(--pine)}
+.scr .lead{color:var(--moss);margin-top:12px}
+.foot{margin-top:auto;padding-top:26px;display:grid;gap:8px}
+.route{list-style:none;margin:28px 0 8px;padding:0 0 0 36px;position:relative}
+.route::before{content:"";position:absolute;left:10px;top:12px;bottom:22px;width:3px;background:var(--line)}
+.route li{position:relative;padding:0 0 20px}
+.route li::before{content:"";position:absolute;left:-36px;top:3px;width:23px;height:23px;border-radius:50%;background:var(--paper);box-shadow:inset 0 0 0 4px var(--line)}
+.route li.on::before{box-shadow:inset 0 0 0 5px var(--hl)}
+.route li.done::before{background:var(--hl);box-shadow:none}
+.route b{display:block;font-size:17.5px}
+.route span{font-size:14.5px;color:var(--moss)}
+.route em{font-style:normal;font-size:12.5px;color:var(--gold);font-weight:650;margin-left:6px}
+</style>
+<section class="scr" id="intro">
+  <p class="small">와이튜브 진로진학연구소</p>
+  <h1>검사 먼저, 신청은<br>미리보기를 본 뒤에</h1>
+  <p class="lead">WAI 종합성향 리포트에 쓰이는 검사입니다. 세 단계로 나뉘어 있고, 답할 때마다 이 기기에 저장되니 다음에 이어서 하셔도 됩니다. 정답은 없으니 평소 모습대로 골라 주세요.</p>
+  <ol class="route" id="route"></ol>
+  <p class="small">학부모 기초 설문은 학부모 휴대폰으로 따로 링크를 보내 드립니다. 생활기록부는 받지 않습니다.</p>
+  <div class="foot"><button class="btn btn-hl" id="start" type="button">1단계 시작하기</button>
+  <button class="btn btn-tx" id="reset" type="button" hidden>처음부터 다시 하기</button></div>
+</section>
+
+<style>
+.box{margin-top:18px;background:#fff;border-radius:10px;box-shadow:inset 0 0 0 1px var(--line);padding:18px}
+.box h3{font-family:var(--sans);font-size:16px;font-weight:700;margin-bottom:8px}
+.box dl{margin:0;display:grid;grid-template-columns:5.6em minmax(0,1fr);gap:8px 12px;font-size:14.5px}
+.box dt{font-weight:650;color:var(--ink)}
+.box dd{margin:0;color:var(--moss)}
+.ask{margin-top:22px}
+.ask>p{font-weight:700;margin-bottom:10px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{min-height:46px;padding:0 16px;border:1.5px solid var(--line);background:#fff;border-radius:99px;cursor:pointer;font-weight:600;font-size:15.5px}
+.chip[aria-pressed=true]{background:var(--pine);border-color:var(--pine);color:#fff}
+.chk{display:flex;gap:12px;align-items:flex-start;margin-top:14px;padding:14px;border-radius:10px;background:var(--sage);cursor:pointer;font-size:15.5px}
+.chk input{width:22px;height:22px;margin:2px 0 0;flex:none;accent-color:var(--pine)}
+.field{margin-top:18px}
+.field label{display:block;font-weight:700;margin-bottom:8px}
+.field input,.field select{width:100%;min-height:52px;padding:0 14px;border:1.5px solid var(--line);background:#fff;border-radius:8px;font-size:16px}
+.field input:focus,.field select:focus{border-color:var(--pine);outline:none}
+.hint{font-size:13.5px;color:var(--moss);margin-top:6px}
+.row2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.err{color:#9B3B2A;font-size:14px;margin-top:10px;min-height:1.3em}
+</style>
+<section class="scr" id="consent" hidden>
+  <h2>개인정보 수집·이용 동의</h2>
+  <p class="lead">검사 답변으로 리포트를 만들려면 아래 정보를 받아야 합니다.</p>
+  <div class="box">
+    <dl>
+      <dt>받는 정보</dt><dd>학생 이름(별명 가능), 학년, 학부모 휴대폰 번호, 검사 답변. 선택 항목으로 엄지 지문 유형과 생년월일시.</dd>
+      <dt>쓰는 곳</dt><dd>WAI 종합성향 리포트 작성과 상담 연락에만 씁니다. 광고나 다른 곳에 넘기지 않습니다.</dd>
+      <dt>보는 사람</dt><dd>서지원 연구소장만 봅니다.</dd>
+      <dt>보관 기간</dt><dd>상담이 끝난 날부터 1년. 그 뒤에는 지웁니다. 리포트를 신청하지 않으시면 검사 후 1년 안에 지웁니다.</dd>
+      <dt>받지 않는 것</dt><dd>생활기록부, 지문 사진, 주민등록번호.</dd>
+      <dt>거부할 권리</dt><dd>동의하지 않으셔도 됩니다. 다만 그 경우 고급 검사와 리포트는 진행할 수 없고, 무료 간단 진단은 그대로 쓰실 수 있습니다.</dd>
+    </dl>
+  </div>
+  <div class="ask"><p>학생이 만 14세 미만인가요?</p>
+    <div class="chips" role="group" aria-label="만 14세 미만 여부"><button class="chip" type="button" data-u14="1" aria-pressed="false">네, 만 14세 미만</button><button class="chip" type="button" data-u14="0" aria-pressed="false">아니요, 만 14세 이상</button></div></div>
+  <div id="pbox" hidden>
+    <div class="field"><label for="pname">학부모 성함</label><input id="pname" autocomplete="name" maxlength="20"></div>
+    <label class="chk"><input type="checkbox" id="pok"><span>저는 학생의 법정대리인(학부모)이며, 위 내용을 읽고 자녀의 개인정보 수집·이용에 동의합니다.</span></label>
+  </div>
+  <label class="chk" id="sbox" hidden><input type="checkbox" id="sok"><span>위 내용을 읽었고 개인정보 수집·이용에 동의합니다.</span></label>
+  <label class="chk" id="fbox" hidden><input type="checkbox" id="fok"><span>(선택) 엄지 지문 유형과 생년월일시도 리포트에 함께 쓰는 데 동의합니다.</span></label>
+  <p class="err" id="cerr"></p>
+  <div class="foot"><button class="btn btn-ink" id="toInfo" type="button" disabled>동의하고 다음</button></div>
+</section>
+
+<section class="scr" id="info" hidden>
+  <h2>학생 정보</h2>
+  <p class="lead">리포트 표지와 연락에 씁니다.</p>
+  <div class="field"><label for="name">학생 이름</label><input id="name" autocomplete="off" maxlength="12" placeholder="별명이어도 괜찮습니다"></div>
+  <div class="field"><label id="gl">학년</label><div class="chips" role="group" aria-labelledby="gl" id="grades"></div></div>
+  <div class="field"><label for="phone">학부모 휴대폰 번호</label><input id="phone" type="tel" inputmode="tel" autocomplete="tel" maxlength="13" placeholder="010-0000-0000"><p class="hint">미리보기와 리포트 안내, 학부모 설문 링크를 이 번호로 보내 드립니다.</p></div>
+  <div class="field"><label for="gpa">내신 등급 (선택)</label><select id="gpa"><option value="">모르거나 아직 없음</option><option>1~2등급</option><option>3등급대</option><option>4등급대</option><option>5등급대</option><option>6등급 이하</option></select></div>
+  <p class="err" id="ierr"></p>
+  <div class="foot"><button class="btn btn-ink" id="toQ" type="button">문항 풀기</button></div>
+</section>
+
+<style>
+.prog{position:relative;height:20px;margin:6px 0 22px}
+.prog .tr,.prog .fl{position:absolute;left:0;right:0;top:8px;height:4px;background:var(--line);border-radius:2px}
+.prog .fl{background:var(--hl);right:auto;transition:width .25s}
+.prog .dt{position:absolute;top:2px;width:16px;height:16px;margin-left:-8px;border-radius:50%;background:var(--paper);box-shadow:inset 0 0 0 4px var(--hl);transition:left .25s}
+.cnt{display:flex;justify-content:space-between;gap:12px;font-size:14px;color:var(--moss);margin-bottom:8px}
+.cnt b{color:var(--ink)}
+.q{font-size:clamp(22px,5.6vw,26px);line-height:1.45;margin:4px 0 24px;min-height:2.9em;color:var(--ink)}
+.opts{display:flex;flex-direction:column;gap:10px}
+.opt{text-align:left;min-height:62px;padding:14px 16px;background:#fff;border:1.5px solid var(--line);border-radius:10px;cursor:pointer;font-size:16.5px;line-height:1.45;display:flex;align-items:center;gap:14px}
+.opt:hover{border-color:var(--moss)}
+.opt[aria-pressed=true]{border-color:var(--pine);background:var(--pine);color:#fff}
+.opt .r{flex:none;width:22px;height:22px;border-radius:50%;box-shadow:inset 0 0 0 2px var(--line);background:#fff}
+.opt[aria-pressed=true] .r{box-shadow:inset 0 0 0 6px var(--hl);background:var(--pine)}
+.vs{text-align:center;font-size:13.5px;color:var(--moss)}
+.two{flex-direction:row}.two .opt{flex:1;justify-content:center}
+.qn{font-size:14px;color:var(--moss);margin-top:16px}
+.pause{margin-top:auto;padding-top:24px}
+</style>
+<section class="scr" id="quiz" hidden>
+  <div class="prog" aria-hidden="true"><span class="tr"></span><span class="fl" id="pf"></span><span class="dt" id="pd"></span></div>
+  <div class="cnt"><b id="part"></b><span id="cnt"></span></div>
+  <h2 class="q" id="qt" aria-live="polite"></h2>
+  <div class="opts" id="opts"></div>
+  <p class="qn" id="qn"></p>
+  <div class="pause"><button class="btn btn-tx" id="later" type="button">여기까지 저장하고 나중에 이어 하기</button></div>
+</section>
+
+<style>
+.hands{display:grid;gap:22px;margin-top:20px}
+.hand>p{font-weight:700;margin-bottom:10px}
+.fps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.fp{border:1.5px solid var(--line);background:#fff;border-radius:10px;padding:8px 6px 10px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:4px;font-size:14px;font-weight:600;min-height:44px}
+.fp img{display:block;width:100%;max-width:120px;height:auto;aspect-ratio:1/1;border-radius:6px}
+.fp small{font-weight:400;font-size:12px;color:var(--moss);text-align:center;line-height:1.35}
+.fp[aria-pressed=true]{border-color:var(--pine);box-shadow:inset 0 0 0 2px var(--pine);background:var(--sage)}
+.fp.unk{justify-content:center}
+.sub{margin-top:12px;padding:14px;border-radius:10px;background:var(--mist)}
+.sub[hidden]{display:none}
+.sub>p{font-size:14.5px;font-weight:650;margin-bottom:10px}
+.sub>p span{font-weight:400;color:var(--moss)}
+.sub .fps{grid-template-columns:repeat(4,minmax(0,1fr))}
+.sub .fp{padding:6px 4px 8px;font-size:13px}
+@media(max-width:380px){.sub .fps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.tip{font-size:14px;color:var(--moss);margin-top:14px;padding:12px 14px;background:var(--mist);border-radius:10px}
+</style>
+<section class="scr" id="finger" hidden>
+  <p class="small">선택 항목</p>
+  <h2>엄지 지문 무늬를 골라 주세요</h2>
+  <p class="lead">밝은 곳에서 엄지 끝을 가까이 보고, 가장 닮은 무늬를 고르면 됩니다. 사진은 받지 않습니다. 잘 모르겠으면 '모르겠음'을 고르세요. 정밀 측정은 대면 상담에서 합니다.</p>
+  <div class="ask"><p>주로 쓰는 손</p><div class="chips" role="group" aria-label="주로 쓰는 손" id="handed"></div></div>
+  <div class="hands"><div class="hand"><p>왼손 엄지</p><div class="fps" id="fpL" role="group" aria-label="왼손 엄지 무늬"></div><div class="sub" id="subL" hidden></div></div>
+  <div class="hand"><p>오른손 엄지</p><div class="fps" id="fpR" role="group" aria-label="오른손 엄지 무늬"></div><div class="sub" id="subR" hidden></div></div></div>
+  <p class="tip">물결이나 텐트처럼 위로 솟았다 넘어가면 호형문, 한쪽으로 꼬리가 빠지는 고리면 기문, 가운데가 동그랗게 도는 모양이면 두형문, 고리 두 개가 S자로 엉키면 쌍기문입니다. 기문은 꼬리가 새끼손가락 쪽이면 정기문, 엄지 쪽이면 반기문입니다.</p>
+  <div class="foot"><button class="btn btn-ink" id="toBirth" type="button">다음</button><button class="btn btn-tx" id="skipF" type="button">건너뛰기</button></div>
+</section>
+
+<section class="scr" id="birth" hidden>
+  <p class="small">선택 항목</p>
+  <h2>타고난 기질도 함께 볼까요?</h2>
+  <p class="lead">생년월일과 태어난 시각을 알려 주시면, 리포트에서 검사 결과와 타고난 기질을 함께 놓고 봅니다. 건너뛰어도 리포트는 그대로 만들어집니다.</p>
+  <div class="field"><label for="bd">생년월일</label><input id="bd" type="date" min="2000-01-01" max="2022-12-31"></div>
+  <div class="field"><label for="bt">태어난 시각</label><div class="row2"><input id="bt" type="time"><select id="cal" aria-label="양력 또는 음력"><option>양력</option><option>음력</option></select></div>
+    <label class="chk" style="background:none;padding:6px 0"><input type="checkbox" id="btu"><span>시각은 모릅니다</span></label></div>
+  <div class="foot"><button class="btn btn-ink" id="finish" type="button">1단계 마치기</button><button class="btn btn-tx" id="skipB" type="button">건너뛰고 마치기</button></div>
+</section>
+
+<style>
+#done .ok{font-size:15px;font-weight:650;color:var(--gold)}
+.peek{margin-top:22px;background:#fff;border-radius:12px;box-shadow:inset 0 0 0 1px var(--line);padding:20px}
+.peek .tag{font-size:13px;color:var(--moss)}
+.trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:10px}
+.trio div{border-top:3px solid var(--hl);padding-top:8px}
+.trio small{display:block;font-size:12.5px;color:var(--moss)}
+.trio b{font-family:var(--serif);font-size:clamp(17px,4.6vw,21px);color:var(--pine)}
+.axes{margin-top:18px;display:grid;gap:9px}
+.ax{display:grid;grid-template-columns:5.4em minmax(0,1fr) 5.4em;gap:10px;align-items:center;font-size:13.5px;color:var(--moss)}
+.ax span:last-child{text-align:right}
+.ax i{position:relative;height:8px;background:var(--mist);border-radius:4px}
+.ax i::after{content:"";position:absolute;top:-4px;left:var(--p);width:16px;height:16px;margin-left:-8px;border-radius:50%;background:var(--pine)}
+.next{margin-top:24px;padding-top:18px;border-top:1px solid var(--line)}
+.next h3{font-size:20px;color:var(--pine)}
+.next p{color:var(--moss);font-size:15px;margin-top:6px}
+.fb{width:100%;height:140px;margin-top:10px;font-size:13px;padding:10px;border:1px solid var(--line);border-radius:8px}
+.fb[hidden]{display:none}
+</style>
+<section class="scr" id="done" hidden>
+  <p class="ok">1단계를 마쳤습니다</p>
+  <h2 id="dtitle">수고했어요</h2>
+  <p class="lead" id="dsave"></p>
+  <div class="peek"><p class="tag">1단계 맛보기 (전체 미리보기는 3단계를 마친 뒤에 보여 드립니다)</p>
+    <div class="trio" id="trio"></div>
+    <div class="axes" id="axes"></div></div>
+  <div class="next"><h3>다음은 2단계, 기질과 생활</h3><p>성격 기질 81문항과 기초 설문입니다. 2단계 화면이 열리면 등록하신 번호로 알려 드립니다. 그 전에 궁금한 점은 카톡 채널로 물어 주세요.</p></div>
+  <div class="foot">
+    <button class="btn btn-hl" id="copy" type="button">결과 복사하기</button>
+    <a class="btn btn-ln" href="https://pf.kakao.com/_ixfBXn/chat" target="_blank" rel="noopener">카톡 채널 열기</a>
+    <p class="small" id="copied" role="status"></p>
+    <textarea class="fb" id="fb" readonly hidden aria-label="복사할 결과"></textarea>
+    <a class="btn btn-tx" href="report.html">리포트 안내로 돌아가기</a>
+  </div>
+</section>
+</main>
+</div>
+
+<script>
+{
+/* ---------- 문항 (원본 검사지 2번·4번, 2026-12-08 받은 파일) ---------- */
+const P2=[{k:"EI",n:"에너지 방향",t:[["나서기를 좋아해 실수를 할 때가 종종 있다.", "조용해서 주변 사람들이 답답해할 때가 있다."], ["새로운 사람을 만나도 많이 어색하지 않다.", "모르는 사람을 만나는 일이 어색하다."], ["말하면서 생각하고, 대화 도중 결심할 때가 있다.", "의견을 말하기 앞서 신중히 생각하는 편이다."], ["팀으로(여럿이) 일하는 것이 편하다.", "혼자 혹은 소수로 일하는 것이 편하다."], ["나의 생각을 사람들에게 표현하기를 좋아한다.", "대체로 나의 생각을 내 안에 간직하는 편이다."], ["말을 할 때 손짓·몸짓이 큰 편이다.", "말을 할 때 손짓·몸짓을 잘 쓰지 않는 편이다."], ["오랜 시간 혼자 일하면 외롭고 지루한 편이다.", "혼자서 오랜 시간 일을 잘하는 편이다."], ["공부할 때 너무 조용한 것보다 약간의 소리가 도움이 된다.", "소음이 있는 곳에서 공부할 때 힘들다."], ["말이 빠르고 목소리가 큰 편이다.", "말이 느리고 목소리가 조용한 편이다."], ["밖에서 활동하는 것이 좋다.", "집에 있는 것이 편하다."]]},
+ {k:"SN",n:"인식 방식",t:[["미래보다는 현재 상황에 우선순위를 둔다.", "현재 상황보다는 미래의 가능성에 우선순위를 둔다."], ["내 경험을 바탕으로 판단한다.", "직감(영감)으로 판단한다."], ["구체적이고 사실적인 묘사를 잘한다.", "추상적이고 비유적인 표현을 잘한다."], ["사물이나 상황을 볼 때 부분이 먼저 보인다.", "사물이나 상황을 볼 때 전체 흐름이 먼저 보인다."], ["창의력을 요구하는 활동은 별로다.", "창의력을 요구하는 활동이 좋다."], ["익숙한 길로 가는 것이 좋다.", "새로운 길로 가는 것이 좋다."], ["늘 하던 일을 계속하는 것이 좋다.", "새로운 일에 도전하는 것이 좋다."], ["길을 알려 줄 때 아주 구체적으로 설명한다.", "길을 알려 줄 때 지도나 방향 위주로 간단히 설명한다."], ["정해진 매뉴얼이나 시간표를 따르는 것이 편하다.", "방법을 내가 정하는 것이 좋다."], ["직접 해 보는 실습이 좋다.", "원리를 배우는 이론이 좋다."]]},
+ {k:"TF",n:"판단 기준",t:[["어떤 일이 생기면 원인부터 분석한다.", "어떤 일이 생기면 그 사람의 마음부터 공감한다."], ["객관적이다. (사실 중심)", "감성적이다. (사람 중심)"], ["감정에 치우치지 않고 결정한다.", "나와 상대방의 상황을 생각하며 결정한다."], ["이성과 논리로 행동한다.", "가치관과 사람을 중심으로 행동한다."], ["\"능력 있다, 일 잘한다\"는 말을 듣기 좋아한다.", "\"따뜻하다, 좋은 사람이다\"는 말을 듣기 좋아한다."], ["토론할 때 주로 내 주장을 펼친다.", "토론할 때 주로 상대방의 말을 잘 듣는다."], ["솔직하고 직선적인 말이 편하다.", "돌려 말하더라도 배려하는 말이 편하다."], ["사건의 원인과 결과를 먼저 파악한다.", "사람의 기분을 먼저 파악한다."], ["사람들이 나를 냉철하고 분명하다고 느끼는 편이다.", "사람들이 나를 따뜻하고 다정하다고 느끼는 편이다."], ["나에게 불리해도 할 말은 논리적으로 하는 편이다.", "불리하면 관계를 위해 좋게 넘어가는 편이다."]]},
+ {k:"JP",n:"생활 양식",t:[["한번 내린 결정은 잘 바꾸지 않는다.", "상황에 따라 결정을 융통성 있게 바꾸는 편이다."], ["계획을 세워 미리미리 처리하는 편이다.", "마감이 다가와야(벼락치기) 처리하는 편이다."], ["철저하게 계획된 여행이 편하다.", "갑자기 떠나는 즉흥 여행이 편하다."], ["평소에 정리 정돈을 자주 하는 편이다.", "날을 잡고 한 번에 몰아서 정리하는 편이다."], ["체계적이고 짜여진 분위기에서 일이 잘된다.", "자유롭고 개인적인 분위기에서 일이 잘된다."], ["꼼꼼하고 계획적이다.", "나의 순발력과 융통성을 믿는다."], ["정해진 규칙과 규범을 잘 지킨다.", "자유로운 것을 즐긴다."], ["사람들과 함께 일하면서(과제 등) 친해진다.", "사람들과 놀면서 친해진다."], ["내 책상은 항상 정리가 잘되어 있다.", "내 책상은 어지러워 보여도 나름의 질서가 있다."], ["쇼핑 갈 때 살 것을 적어 가는 편이다.", "쇼핑 갈 때 적지 않고 가서 끌리는 것을 산다."]]}];
+const P4={"R": ["부속품을 맞춰서 복잡한 기계를 조립한다.", "고장 난 전자제품이 있으면 고쳐 보고 싶다.", "작업복을 입고 공장에서 자동차를 수리한다.", "운동경기를 한다.", "기술자가 되어 다른 사람에게 기술을 가르친다.", "컴퓨터를 직접 조립한다.", "집에서 전기가 고장 난 곳을 찾아내어 직접 고친다.", "채소를 심고 가꾼다.", "모형 비행기를 만들거나 조립한다.", "고장 난 장난감을 직접 고친다."], "I": ["동물이나 식물이 살아가는 모습을 꾸준히 관찰하고 연구한다.", "암세포가 생기는 원인을 밝히는 연구를 한다.", "새로운 수학 공식을 만들어 내기 위해 연구한다.", "의사가 되어 환자의 병의 원인을 찾아낸다.", "과학실에서 온종일 실험을 한다.", "연구실에서 연구 논문을 쓴다.", "지구의 역사를 알아내기 위해 바위와 돌을 분석한다.", "학자가 되어 한 분야를 깊이 연구한다.", "도서실에서 많은 책을 읽는다.", "새로운 과학 연구 결과를 소개하는 과학 잡지 기사를 쓴다."], "A": ["아이들이 좋아하는 만화를 그린다.", "누구나 좋아하는 동시나 동화를 쓴다.", "예술가들의 삶을 다룬 전기를 읽는다.", "미술 전시회나 음악회에 간다.", "가수가 되기 위해 노래 연습을 한다.", "예술가 모임에 가서 작품 이야기를 듣는다.", "작품 사진을 찍는다.", "내 방을 아름답게 꾸민다.", "드라마 대본을 쓴다.", "아름다운 그림을 감상하거나 음악을 듣는다."], "S": ["유치원에서 아이들을 가르친다.", "어린아이들을 귀여워하고 잘 보살핀다.", "장애가 있는 아이들을 가르치는 선생님이 된다.", "어린아이들에게 재미있는 이야기를 해 준다.", "몸이 아프거나 형편이 어려운 사람들을 도와준다.", "요양원에 봉사하러 간다.", "어려운 사람을 돌보는 단체에서 일한다.", "도움이 필요한 사람을 돕는 일을 한다.", "병원의 간호사로 환자들을 보살핀다.", "어린이집에서 아이들을 돌본다."], "E": ["물건을 파는 사람들을 관리하는 책임자가 된다.", "판사가 되어 재판을 한다.", "경찰이 되어 범인을 잡으러 다닌다.", "많은 사람을 이끌고 책임지는 회사 대표가 된다.", "힘 있고 능력 있는 지도자로 일한다.", "정치인이 되어 반대편 사람들과 경쟁한다.", "회장이 되기 위해 선거운동을 한다.", "상품을 다른 사람보다 더 많이 파는 일을 한다.", "회사의 새 상품을 거리에서 홍보해 사고 싶게 만든다.", "모임이나 행사를 기획하고 사람들을 이끌어 성공시킨다."], "C": ["용돈을 어디에 썼는지 하나하나 기록하고 정리한다.", "일기를 거의 날마다 쓴다.", "창고에 물건이 들어오고 나가는 것을 확인한다.", "은행에서 정확하게 돈을 받고 내주는 일을 한다.", "일이 규정대로 처리되는지 점검하는 일을 한다.", "일정과 서류를 꼼꼼하게 관리해 팀을 돕는다.", "컴퓨터로 문서를 깔끔하게 정리한다.", "공항 세관에서 짐을 꼼꼼히 검사한다.", "엑셀로 자료를 정리하고 틀린 곳을 찾는다.", "가게에 들어온 물건의 개수와 가격을 정확히 확인한다."]};
+const TN={R:"실재형",I:"탐구형",A:"예술형",S:"사회형",E:"진취형",C:"관습형"},ORD=["R","I","A","S","E","C"];
+const AX={EI:["함께할 때","혼자 깊게"],SN:["지금 사실","앞의 가능성"],TF:["논리","사람"],JP:["미리 계획","몰아서"]};
+const Q=[];
+P2.forEach(p=>p.t.forEach((ab,i)=>Q.push({g:"p2",k:p.k,id:"2-"+p.k+(i+1),part:"성향 · "+p.n,a:ab[0],b:ab[1]})));
+for(let i=0;i<10;i++)ORD.forEach(t=>Q.push({g:"p4",k:t,id:"4-"+t+(i+1),part:"흥미",q:P4[t][i]}));
+
+/* ---------- 지문 ---------- */
+/* 세부 유형: 10가지 유형 표(대표님 제미나이 그림)에서 잘라 씀. 묶음은 Claude가 정한 안, 대표님 확인 필요 */
+const SUB={"호형문":[["ar","간단호"],["at","텐트호"]],"두형문":[["sw","나선형문"],["cw","환형문"],["cpl","공작눈"]],"쌍기문":[["dl","쌍기문"],["iml","내피쌍두"],["al","집형문"]]};
+const FP=[["arch","호형문","활이나 텐트처럼 넘어감"],["ul","정기문","꼬리가 새끼손가락 쪽"],["rl","반기문","꼬리가 엄지 쪽"],["whorl","두형문","가운데가 둥글게 돎"],["dbl","쌍기문","고리 두 개가 S자"]];
+/* 그림: 대표님 제미나이 원본을 홈페이지 색으로 바꿈. 정기문은 왼손이면 꼬리가 오른쪽, 오른손이면 왼쪽 (원본 자료 기준) */
+function fpImg(type,hand){
+  const f=type==="ul"?(hand==="L"?"loopR":"loopL"):type==="rl"?(hand==="L"?"loopL":"loopR"):type;
+  return `<img src="img/fp/${f}.jpg" alt="" width="360" height="360" loading="lazy">`;
+}
+/* ---------- 상태와 저장 ---------- */
+const KEY="wai-adv-v1",$=id=>document.getElementById(id);
+const blank=()=>({sid:"s"+Date.now().toString(36)+Math.random().toString(36).slice(2,7),consent:null,name:"",grade:"",phone:"",gpa:"",ans:{},i:0,fp:{hand:"",L:"",R:""},birth:"",stage1:"todo",at:""});
+let S;try{S=JSON.parse(localStorage.getItem(KEY))||blank()}catch(e){S=blank()}
+function local(){try{localStorage.setItem(KEY,JSON.stringify(S));return true}catch(e){return false}}
+let db=null,uid=null;
+(async()=>{try{const u=await window.claude?.use?.("user");db=await window.claude?.use?.("db");if(u&&db)uid=await u.id();}catch(e){db=null}})();
+async function remote(status){
+  if(!db||!uid)return false;
+  try{await db.doc("responses/"+uid).set({sid:S.sid,status,consent:S.consent,name:S.name,grade:S.grade,phone:S.phone,gpa:S.gpa,answers:S.ans,fingerprint:S.fp,birth:S.birth,scores:score(),updatedAt:new Date().toISOString()});return true}catch(e){return false}
+}
+async function save(status,quiet){
+  S.at=new Date().toISOString();const l=local();
+  if(quiet){$("saved").textContent=l?"이 기기에 저장됨":"";return}
+  $("saved").textContent="저장하는 중";
+  const r=await remote(status);
+  $("saved").textContent=r?"연구소로 보냈습니다":l?"이 기기에 저장됨":"저장하지 못했습니다";
+  return r;
+}
+
+/* ---------- 화면 이동 ---------- */
+let hist=[];
+function show(id,push=true){
+  const cur=document.querySelector(".scr:not([hidden])");
+  if(push&&cur&&cur.id!==id)hist.push(cur.id);
+  document.querySelectorAll(".scr").forEach(s=>s.hidden=s.id!==id);
+  $("back").hidden=["intro","done"].includes(id);
+  window.scrollTo(0,0);
+}
+$("back").onclick=()=>{
+  const cur=document.querySelector(".scr:not([hidden])").id;
+  if(cur==="quiz"&&S.i>0){S.i--;renderQ();return}
+  const p=hist.pop()||"intro";show(p,false);if(p==="quiz")renderQ();
+};
+
+/* 소개 */
+function renderIntro(){
+  const n=Object.keys(S.ans).length,d=S.stage1==="done";
+  $("route").innerHTML=[
+   [d?"done":"on","1단계 성향과 흥미","성향 40문항, 흥미 60문항, 엄지 지문(선택)","약 15분",d?"마침":n?`${n}/${Q.length} 답함`:""],
+   ["","2단계 기질과 생활","성격 기질 81문항, 기초 설문","약 20분","준비 중"],
+   ["","3단계 학습과 진로","메타인지 진단","약 10분","준비 중"]
+  ].map(r=>`<li class="${r[0]}"><b>${r[1]}<em>${r[4]}</em></b><span>${r[2]} · ${r[3]}</span></li>`).join("");
+  $("start").textContent=d?"1단계 결과 보기":n?"1단계 이어서 하기":"1단계 시작하기";
+  $("reset").hidden=!(n||S.consent);
+}
+$("start").onclick=()=>{
+  if(S.stage1==="done"){renderDone();show("done");return}
+  if(!S.consent){show("consent");return}
+  if(!S.name||!S.grade||!S.phone){fillInfo();show("info");return}
+  show("quiz");renderQ();
+};
+$("reset").onclick=()=>{S=blank();local();hist=[];renderIntro();$("saved").textContent=""};
+
+/* 동의 */
+let u14=null;
+document.querySelectorAll("[data-u14]").forEach(b=>b.onclick=()=>{
+  u14=b.dataset.u14==="1";document.querySelectorAll("[data-u14]").forEach(o=>o.setAttribute("aria-pressed",o===b));
+  $("pbox").hidden=!u14;$("sbox").hidden=u14;$("fbox").hidden=false;ck()});
+["pname","pok","sok"].forEach(id=>$(id).addEventListener("input",ck));
+function ck(){$("toInfo").disabled=u14===null||(u14?!($("pok").checked&&$("pname").value.trim()):!$("sok").checked)}
+$("toInfo").onclick=()=>{
+  S.consent={under14:u14,by:u14?"학부모":"학생",parent:u14?$("pname").value.trim():"",optional:$("fok").checked,version:"초안 2026-12-08",at:new Date().toISOString()};
+  save("consent",true);fillInfo();show("info");
+};
+
+/* 정보 */
+["중1","중2","중3","고1","고2","고3","N수"].forEach(g=>{const b=document.createElement("button");b.type="button";b.className="chip";b.textContent=g;b.setAttribute("aria-pressed","false");b.onclick=()=>{S.grade=g;document.querySelectorAll("#grades .chip").forEach(c=>c.setAttribute("aria-pressed",c===b))};$("grades").append(b)});
+function fillInfo(){$("name").value=S.name;$("phone").value=S.phone;$("gpa").value=S.gpa;document.querySelectorAll("#grades .chip").forEach(c=>c.setAttribute("aria-pressed",c.textContent===S.grade))}
+$("phone").addEventListener("input",e=>{const v=e.target.value.replace(/\D/g,"").slice(0,11);e.target.value=v.length>7?v.replace(/(\d{3})(\d{3,4})(\d{4})/,"$1-$2-$3"):v.length>3?v.slice(0,3)+"-"+v.slice(3):v});
+$("toQ").onclick=()=>{
+  const n=$("name").value.trim(),p=$("phone").value.trim();
+  if(!n||!S.grade){$("ierr").textContent="이름과 학년을 알려 주세요.";return}
+  if(!/^01\d-\d{3,4}-\d{4}$/.test(p)){$("ierr").textContent="학부모 휴대폰 번호를 010-0000-0000 형식으로 적어 주세요.";return}
+  $("ierr").textContent="";S.name=n;S.phone=p;S.gpa=$("gpa").value;save("info");show("quiz");renderQ();
+};
+
+/* 문항 */
+function renderQ(){
+  const q=Q[S.i],pct=S.i/(Q.length-1)*100;
+  $("pf").style.width=pct+"%";$("pd").style.left=pct+"%";
+  $("cnt").textContent=(S.i+1)+" / "+Q.length;$("part").textContent=q.part;
+  const box=$("opts");box.innerHTML="";box.className="opts"+(q.g==="p4"?" two":"");
+  if(q.g==="p2"){$("qt").textContent="평소의 나와 더 가까운 쪽은?";$("qn").textContent="둘 다 맞는 것 같으면 조금이라도 더 가까운 쪽을 고르세요."}
+  else{$("qt").textContent=q.q;$("qn").textContent="잘하는지보다, 해 본다면 좋을지로 답해 주세요."}
+  const opts=q.g==="p2"?[[q.a,"A"],[q.b,"B"]]:[["좋다",1],["싫다",0]];
+  opts.forEach(([label,val],j)=>{
+    if(q.g==="p2"&&j===1){const v=document.createElement("p");v.className="vs";v.textContent="또는";box.append(v)}
+    const b=document.createElement("button");b.type="button";b.className="opt";b.innerHTML='<span class="r"></span><span></span>';b.lastChild.textContent=label;
+    b.setAttribute("aria-pressed",S.ans[q.id]===val);
+    b.onclick=()=>{S.ans[q.id]=val;box.querySelectorAll(".opt").forEach(o=>o.setAttribute("aria-pressed",o===b));
+      const n=Object.keys(S.ans).length;save("stage1",n%20!==0);setTimeout(nextQ,200)};
+    box.append(b);
+  });
+}
+function nextQ(){
+  if(S.i<Q.length-1){S.i++;renderQ();return}
+  const miss=Q.findIndex(q=>S.ans[q.id]===undefined);
+  if(miss>=0){S.i=miss;renderQ();return}
+  renderFinger();show("finger");
+}
+$("later").onclick=async()=>{await save("paused");hist=[];renderIntro();show("intro",false)};
+
+/* 지문 */
+["오른손잡이","왼손잡이","양손 모두"].forEach(h=>{const b=document.createElement("button");b.type="button";b.className="chip";b.textContent=h;b.onclick=()=>{S.fp.hand=h;renderFinger()};$("handed").append(b)});
+function renderFinger(){
+  document.querySelectorAll("#handed .chip").forEach(c=>c.setAttribute("aria-pressed",c.textContent===S.fp.hand));
+  ["L","R"].forEach(h=>{const el=$("fp"+h);
+    el.innerHTML=FP.map(f=>`<button type="button" class="fp" data-v="${f[1]}" aria-pressed="${S.fp[h]===f[1]}">${fpImg(f[0],h)}${f[1]}<small>${f[2]}</small></button>`).join("")+`<button type="button" class="fp unk" data-v="모르겠음" aria-pressed="${S.fp[h]==="모르겠음"}">모르겠음</button>`;
+    el.querySelectorAll(".fp").forEach(b=>b.onclick=()=>{if(S.fp[h]!==b.dataset.v)S.fp[h+"sub"]="";S.fp[h]=b.dataset.v;save("stage1",true);renderFinger()});
+    const sb=$("sub"+h),list=SUB[S.fp[h]];sb.hidden=!list;
+    if(list){sb.innerHTML=`<p>${S.fp[h]} 가운데 더 닮은 것 <span>(선택)</span></p><div class="fps">`+list.map(x=>`<button type="button" class="fp" data-v="${x[1]}" aria-pressed="${S.fp[h+"sub"]===x[1]}"><img src="img/fp/sub-${x[0]}.jpg" alt="" width="360" height="360" loading="lazy">${x[1]}</button>`).join("")+`<button type="button" class="fp unk" data-v="모르겠음" aria-pressed="${S.fp[h+"sub"]==="모르겠음"}">잘 모르겠음</button></div>`;
+      sb.querySelectorAll(".fp").forEach(b=>b.onclick=()=>{S.fp[h+"sub"]=b.dataset.v;sb.querySelectorAll(".fp").forEach(o=>o.setAttribute("aria-pressed",o===b));save("stage1",true)})}
+  });
+}
+$("toBirth").onclick=()=>show("birth");
+$("skipF").onclick=()=>{S.fp={hand:"",L:"",R:"",Lsub:"",Rsub:""};show("birth")};
+
+/* 생년월일시 */
+$("btu").onchange=e=>{$("bt").disabled=e.target.checked};
+$("finish").onclick=()=>{const d=$("bd").value;S.birth=d?d.replace(/-/g,".")+" ("+$("cal").value+")"+($("btu").checked||!$("bt").value?", 시각 모름":" "+$("bt").value):"";finish()};
+$("skipB").onclick=()=>{S.birth="";finish()};
+async function finish(){S.stage1="done";const r=await save("stage1-done");renderDone(r);hist=[];show("done")}
+
+/* 점수 */
+function score(){
+  const h={R:0,I:0,A:0,S:0,E:0,C:0},ax={EI:0,SN:0,TF:0,JP:0},axn={EI:0,SN:0,TF:0,JP:0};
+  Q.forEach(q=>{const v=S.ans[q.id];if(v===undefined)return;if(q.g==="p4")h[q.k]+=v;else{axn[q.k]++;if(v==="B")ax[q.k]++}});
+  const top=ORD.slice().sort((x,y)=>h[y]-h[x]||ORD.indexOf(x)-ORD.indexOf(y)).slice(0,3);
+  return {holland:h,top,axisB:ax,axisN:axn};
+}
+function renderDone(r){
+  const sc=score();
+  $("dtitle").textContent=S.name+" 학생, 1단계 수고했어요";
+  $("dsave").textContent=r===false||(!db)?"답변은 이 기기에 저장했습니다. 연구소로 자동 전송이 되지 않는 환경이라, 아래 '결과 복사하기'로 카톡 채널에 보내 주시면 연구소장이 받습니다.":"답변을 연구소로 보냈습니다. 서지원 연구소장만 볼 수 있습니다.";
+  $("trio").innerHTML=sc.top.map((t,i)=>`<div><small>흥미 ${i+1}순위</small><b>${TN[t]}</b></div>`).join("");
+  $("axes").innerHTML=Object.keys(AX).map(k=>{const p=sc.axisN[k]?Math.round(sc.axisB[k]/sc.axisN[k]*100):50;return `<div class="ax"><span>${AX[k][0]}</span><i style="--p:${Math.min(94,Math.max(6,p))}%"></i><span>${AX[k][1]}</span></div>`}).join("");
+  const lines=["[WAI 고급 검사 1단계]","학생: "+S.name+" / "+S.grade+(S.gpa?" / 내신 "+S.gpa:""),"학부모 연락처: "+S.phone,
+   "흥미 점수(10점 만점): "+ORD.map(t=>TN[t]+" "+sc.holland[t]).join(", "),"흥미 상위: "+sc.top.map(t=>TN[t]).join(" > "),
+   "성향(B쪽 고른 수/10): "+Object.keys(AX).map(k=>k+" "+sc.axisB[k]).join(", "),
+   "성향 답: "+P2.map(p=>p.k+" "+p.t.map((_,i)=>S.ans["2-"+p.k+(i+1)]||"-").join("")).join(" / "),
+   "흥미 답: "+ORD.map(t=>t+" "+P4[t].map((_,i)=>S.ans["4-"+t+(i+1)]??"-").join("")).join(" / "),
+   "엄지 지문: "+(S.fp.L||S.fp.R?`${S.fp.hand||"손잡이 미입력"}, 왼손 ${S.fp.L||"-"}${S.fp.Lsub?"("+S.fp.Lsub+")":""}, 오른손 ${S.fp.R||"-"}${S.fp.Rsub?"("+S.fp.Rsub+")":""}`:"입력 안 함"),
+   "생년월일시: "+(S.birth||"입력 안 함"),"동의: "+(S.consent?S.consent.by+" 동의 "+S.consent.at.slice(0,10):"-")];
+  const code=["[WAI 응답 코드 v1]","이름="+S.name+" | 학년="+S.grade+" | 내신="+(S.gpa||"-")+" | 연락처="+S.phone,
+   "T2 "+P2.map(p=>p.k+"="+p.t.map((_,i)=>S.ans["2-"+p.k+(i+1)]||"-").join("")).join(" "),
+   "T4 "+ORD.map(t=>t+"="+P4[t].map((_,i)=>S.ans["4-"+t+(i+1)]??"-").join("")).join(" "),
+   "T5 손="+(S.fp.hand||"-")+" L="+(S.fp.L||"-")+"/"+(S.fp.Lsub||"-")+" R="+(S.fp.R||"-")+"/"+(S.fp.Rsub||"-"),
+   S.birth?"생년월일시="+S.birth.replace(", 시각 모름"," 모름"):""].filter(Boolean);
+  S.text=lines.slice(0,6).concat(lines.slice(8)).join("\n")+"\n\n"+code.join("\n");
+}
+$("copy").onclick=async()=>{
+  let ok=false;try{await navigator.clipboard.writeText(S.text);ok=true}catch(e){}
+  if(ok){$("copied").textContent="복사했습니다. 카톡 채널을 열어 붙여넣기 해서 보내 주세요.";$("fb").hidden=true}
+  else{$("copied").textContent="자동 복사가 막혀 있습니다. 아래 글을 길게 눌러 복사해 주세요.";$("fb").value=S.text;$("fb").hidden=false}
+};
+
+renderIntro();
+if(S.stage1==="done")renderDone();
+}
+</script>
+</body>
+</html>
