@@ -78,7 +78,7 @@ footer p{margin:3px 0}
 <header class="top">
   <div class="wrap">
     <a class="logo" href="index.html" aria-label="와이튜브 진로진학연구소 처음으로"><span class="bars" aria-hidden="true"><i style="width:3px"></i><i style="width:1px"></i><i style="width:4px"></i><i style="width:1px"></i><i style="width:2px"></i><i style="width:1px"></i><i style="width:3px"></i></span><span class="logo-t"><b>와이튜브</b><span>진로진학연구소</span></span></a>
-    <nav class="menu" aria-label="리포트 안내 메뉴"><a href="#inside">담기는 내용</a><a href="#steps">진행 순서</a><a href="#preview">미리보기</a><a href="#promise">개인정보</a><a href="#faq">자주 묻는 질문</a><a href="index.html">홈으로</a></nav>
+    <nav class="menu" aria-label="리포트 안내 메뉴"><a href="#inside">담기는 내용</a><a href="#steps">진행 순서</a><a href="#price">가격</a><a href="#preview">미리보기</a><a href="#promise">개인정보</a><a href="#faq">자주 묻는 질문</a><a href="index.html">홈으로</a></nav>
     <a class="btn btn-hl" href="https://pf.kakao.com/_ixfBXn/chat" target="_blank" rel="noopener">카톡 상담</a>
     <button type="button" class="mtog" id="mtog" aria-expanded="false" aria-controls="drawer">메뉴</button>
   </div>
@@ -121,7 +121,7 @@ footer p{margin:3px 0}
     <h1>검사를 먼저 하고,<br>리포트는 결과를 본 뒤에<br>정하세요.</h1>
     <p class="lead">WAI 종합성향 리포트는 와이튜브 검사 전체와 타고난 기질 분석을 합쳐 19쪽으로 정리한 진로 설계서입니다. 검사는 신청 전에 먼저 풀 수 있고, 끝나면 결과 미리보기를 보여 드립니다. 미리보기를 보고 필요하다고 느끼실 때만 신청하시면 됩니다.</p>
     <div class="cta"><a class="btn btn-hl" href="test.html">고급 검사 시작하기</a><a class="btn btn-ln" href="https://pf.kakao.com/_ixfBXn/chat" target="_blank" rel="noopener">카톡으로 먼저 묻기</a></div>
-    <p class="small">가격은 미리보기와 함께 신청 안내에서 알려 드립니다. 검사만 풀고 신청하지 않으셔도 괜찮습니다.</p>
+    <p class="small">1단계 결과지 19,900원부터 시작합니다. 아래 가격표에서 확인하세요.</p>
   </div>
   <figure class="desk" aria-label="리포트 미리보기 예시 그림">
     <div class="sheet s2" aria-hidden="true"></div>
@@ -199,13 +199,60 @@ footer p{margin:3px 0}
     <li><div><span class="k">둘</span><h3>결과 미리보기</h3></div>
       <div><p>검사가 끝나면 흥미 코드, 성향 4지표, 주 기질을 한 장으로 먼저 보여 드립니다. 이 미리보기는 무료입니다.</p></div></li>
     <li><div><span class="k">셋</span><h3>리포트 신청</h3></div>
-      <div><p>미리보기 화면에서 신청 안내와 가격을 확인하신 뒤 신청하십니다. 결제 전에 "리포트 발급 후에는 환불이 어렵습니다"라는 안내를 다시 보여 드립니다.</p></div></li>
+      <div><p>아래 가격표에서 단계를 고르고 스마트스토어에서 결제하십니다. 결제 전에 "리포트 발급 후에는 환불이 어렵습니다"라는 안내를 다시 보여 드립니다.</p></div></li>
     <li><div><span class="k">넷</span><h3>리포트 받기</h3></div>
       <div><p>서지원 연구소장이 검사 전체를 읽고 19쪽 리포트로 정리해 보내 드립니다.</p></div></li>
     <li><div><span class="k">다섯</span><h3>필요하면 1:1 상담</h3></div>
       <div><p>리포트를 들고 대면(분당, 부여) 또는 화상으로 상담합니다. 상담은 따로 신청하시며, 리포트만 받으셔도 됩니다.</p></div></li>
   </ol>
   <div class="cta"><a class="btn btn-hl" href="test.html">고급 검사 시작하기</a><a class="btn btn-ln" href="https://pf.kakao.com/_ixfBXn/chat" target="_blank" rel="noopener">신청 방법 묻기</a></div>
+</div></section>
+
+<style>
+.price{background:var(--paper)}
+.pr-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:clamp(28px,4vw,44px)}
+.pr{background:#fff;border:1px solid var(--line);border-radius:14px;padding:26px 24px;display:flex;flex-direction:column;gap:10px}
+.pr.on{border:2px solid var(--pine);box-shadow:0 10px 30px #2F4A3F14}
+.pr .st{font-size:14px;font-weight:700;color:var(--gold)}
+.pr h3{margin:0;font-family:var(--serif);font-size:22px;color:var(--pine)}
+.pr .amt{font-family:var(--serif);font-size:32px;font-weight:700;color:var(--ink)}
+.pr .amt s{font-family:var(--sans);font-size:16px;font-weight:400;color:#9aa59f;margin-right:6px}
+.pr ul{margin:0;padding-left:18px;color:var(--moss);font-size:15px;line-height:1.7;flex:1}
+.pr .btn{margin-top:6px;align-self:stretch}
+#price .pr{padding:24px 22px!important;display:flex!important;flex-direction:column!important;grid-template-columns:none!important}
+#price .pr>*{grid-column:auto!important;width:auto}
+#price .pr ul li{display:list-item;border:0!important;padding:2px 0!important;margin:0}
+#price .pr h3,#price .pr .amt,#price .pr .st{border:0;padding:0;margin:0}
+.pr-note{margin-top:20px;font-size:15px;color:var(--moss);line-height:1.7}
+.pr-sea{margin-top:clamp(36px,5vw,56px);border-top:1.5px solid var(--pine);padding-top:24px}
+.pr-sea h3{margin:0 0 6px;font-family:var(--serif);font-size:22px;color:var(--pine)}
+.pr-row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:16px}
+@media(max-width:860px){.pr-grid,.pr-row{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="sec price" id="price"><div class="wrap">
+  <h2>필요한 만큼만, 한 칸씩 올라가세요</h2>
+  <p class="lead">세 단계 모두 카톡으로 진행합니다. 앞 단계에 낸 금액은 다음 단계에서 빼 드려, 차액만 내고 올라가실 수 있습니다.</p>
+  <div class="pr-grid">
+    <div class="pr"><span class="st">1단계</span><h3>WAI 온라인 결과지</h3><div class="amt"><s>29,000원</s>19,900원</div>
+      <ul><li>온라인 검사 3종(흥미·성향·기질)</li><li>결과지 7쪽 PDF, 응답 후 24시간 안 발송</li><li>오픈가는 2027년 2월까지</li></ul>
+      <a class="btn btn-ln" href="https://smartstore.naver.com/developbox/products/13941069748" target="_blank" rel="noopener">결제하기</a></div>
+    <div class="pr on"><span class="st">2단계</span><h3>WAI 종합성향 리포트</h3><div class="amt">99,000원</div>
+      <ul><li>검사지 10종과 타고난 기질을 한 리포트로</li><li>19쪽 PDF, 연구소장 검토, 카톡 질문 3회</li><li>1단계 구매자는 차액 79,100원</li></ul>
+      <a class="btn btn-ink" href="https://smartstore.naver.com/developbox/products/13944779145" target="_blank" rel="noopener">결제하기</a></div>
+    <div class="pr"><span class="st">3단계</span><h3>리포트 + 해석 상담 60분</h3><div class="amt">199,000원</div>
+      <ul><li>19쪽 리포트와 연구소장 상담(분당·부여 대면 또는 화상)</li><li>상담 후 3개월 실천 계획</li><li>2단계 구매자는 차액 100,000원</li></ul>
+      <a class="btn btn-ln" href="https://smartstore.naver.com/developbox/products/13944798140" target="_blank" rel="noopener">결제하기</a></div>
+  </div>
+  <p class="pr-note">결제는 네이버 스마트스토어에서 안전하게 진행됩니다. 결제 후 카톡 채널 @waitube로 이름을 알려 주시면 검사 링크를 보내 드립니다. 진로·진학 설계 컨설팅(55만 원부터)으로 이어지시면 3단계 금액은 전액 빼 드립니다. 모든 결과물은 진로 선택을 돕는 참고 자료이며, 합격을 보장하지 않습니다.</p>
+  <div class="pr-sea"><h3>2027 정시 (원서 마감 1월 7일까지)</h3><p class="lead" style="margin:0">수능 성적표 한 장으로 가·나·다군 조합을 정리합니다. 전화 없이 카톡으로만 진행합니다.</p>
+    <div class="pr-row">
+      <div class="pr"><span class="st">정시</span><h3>정시 카톡 리포트</h3><div class="amt">79,000원</div>
+        <ul><li>가·나·다군 지원 조합 PDF, 자료 받은 뒤 48시간 안</li><li>원서 마감 전 카톡 질문 2회</li></ul>
+        <a class="btn btn-ln" href="https://smartstore.naver.com/developbox/products/13944813803" target="_blank" rel="noopener">결제하기</a></div>
+      <div class="pr"><span class="st">정시</span><h3>정시 풀 컨설팅</h3><div class="amt">330,000원</div>
+        <ul><li>정시 리포트와 1:1 상담 60분</li><li>원서 마감일까지 카톡으로 경쟁률 보며 최종 조정, 하루 2명까지</li></ul>
+        <a class="btn btn-ink" href="https://smartstore.naver.com/developbox/products/13944830043" target="_blank" rel="noopener">결제하기</a></div>
+    </div></div>
 </div></section>
 
 <style>
@@ -297,7 +344,7 @@ footer p{margin:3px 0}
   <div class="faq">
     <details><summary>무료 간단 진단을 이미 했는데, 다시 해야 하나요?</summary><p>간단 진단은 방향만 보는 20문항입니다. 고급 검사 1단계에서는 성향 40문항과 흥미 60문항 전체를 처음부터 풉니다. 간단 진단과 겹치는 문항도 있지만, 한 검사를 같은 날 한 번에 답해야 점수가 흔들리지 않습니다.</p></details>
     <details><summary>한 번에 다 풀어야 하나요?</summary><p>아닙니다. 답할 때마다 저장되니, 오늘 1단계만 하고 다음 날 2단계를 하셔도 됩니다. 같은 기기와 브라우저에서 다시 열면 이어집니다.</p></details>
-    <details><summary>가격은 얼마인가요?</summary><p>가격은 검사를 마친 뒤 미리보기 화면에서 신청 안내와 함께 알려 드립니다. 먼저 궁금하시면 카톡 채널로 물어 주세요.</p></details>
+    <details><summary>가격은 얼마인가요?</summary><p>온라인 결과지 19,900원(오픈가), 종합성향 리포트 99,000원, 리포트와 해석 상담 199,000원입니다. 앞 단계 금액은 다음 단계에서 빼 드립니다. 위 가격표의 결제하기 버튼으로 바로 결제하실 수 있습니다.</p></details>
     <details><summary>누가 답해야 하나요?</summary><p>학생 검사는 학생이 직접 답할수록 정확합니다. 학부모 설문은 학부모 휴대폰으로 따로 보내 드리는 링크에서 답하시면 됩니다.</p></details>
     <details><summary>생년월일시를 꼭 적어야 하나요?</summary><p>선택입니다. 모르시거나 원하지 않으시면 건너뛰어도 리포트는 그대로 만들어집니다.</p></details>
     <details><summary>리포트를 받은 뒤 상담은 꼭 해야 하나요?</summary><p>아닙니다. 리포트만 받으셔도 됩니다. 상담이 필요하실 때 카톡 채널로 예약하시면 됩니다.</p></details>
